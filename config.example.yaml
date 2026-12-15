@@ -1,0 +1,72 @@
+# Copy to config.yaml and edit. Everything here is an example: swap in your niches.
+
+lookback_hours: 48          # how far back to search
+
+# Each topic is a niche you care about. Keywords are weighted; a hit in the
+# title counts double. `exclude` drops any article mentioning those terms.
+topics:
+  internships:
+    keywords:
+      "internship": 2
+      "summer analyst": 3
+      "co-op program": 2
+      "new grad": 1.5
+      "hiring freeze": 2.5
+      "return offer": 3
+    exclude: ["sponsored", "horoscope"]
+    min_score: 2
+    # Optional explicit search queries; otherwise the top 3 keywords are used.
+    queries: ["internship program 2027", "hiring freeze interns", "return offers"]
+
+  open_source_ai:
+    keywords:
+      "open-weight": 3
+      "open source model": 3
+      "fine-tuning": 1.5
+      "quantization": 2
+      "llama.cpp": 3
+      "benchmark": 1
+    min_score: 2
+
+  quantum_computing:
+    keywords: ["qubit", "error correction", "quantum advantage", "logical qubits"]
+    min_score: 2
+
+# Where to look.
+sources:
+  google_news: true
+  hackernews: true
+  reddit:
+    subreddits: [cscareerquestions, LocalLLaMA, QuantumComputing]
+  rss:
+    - https://hnrss.org/newest?points=50
+    - https://www.quantamagazine.org/feed/
+    - https://simonwillison.net/atom/everything/
+
+# Small/specialist outlets get boosted; big mainstream outlets get damped,
+# so the digest surfaces things you would not already see on the front page.
+niche_domains:
+  - simonwillison.net
+  - quantamagazine.org
+  - lesswrong.com
+  - thequantuminsider.com
+  - levels.fyi
+mainstream_domains:
+  - cnn.com
+  - foxnews.com
+  - nytimes.com
+  - washingtonpost.com
+  - bbc.co.uk
+  - bbc.com
+  - forbes.com
+  - businessinsider.com
+  - usatoday.com
+  - yahoo.com
+  - msn.com
+
+ranking:
+  niche_boost: 1.4
+  mainstream_penalty: 0.6
+  half_life_hours: 36       # a story loses half its recency weight every 36h
+  cluster_threshold: 0.5    # title similarity needed to treat two links as one story
+  min_final_score: 0.5
