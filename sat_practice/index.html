@@ -267,6 +267,12 @@ canvas#cf{position:absolute;inset:0}
 .res th,.res td{border-bottom:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
 .res .ok{color:#18733a;font-weight:700}.res .no{color:#c0392b;font-weight:700}
 .res .why{color:#555;font-size:13px}
+#lockov{position:fixed;inset:0;z-index:100000;background:#1e1e1e;color:#fff;display:none;align-items:center;justify-content:center;text-align:center}
+#lockov.on{display:flex}
+#lockov .lk{max-width:520px;padding:24px}
+#lockov svg{margin-bottom:18px}
+#lockov h1{font-size:28px;margin:0 0 12px}
+#lockov p{font-size:16px;line-height:1.5;color:#ddd;margin:0 0 26px}
 </style>
 </head>
 <body>
@@ -1547,9 +1553,45 @@ function bindCode(){
   });
 }
 
+/* ---------- device lock ----------
+   From Start Test until the test is finished the app stays full screen.
+   Keyboard Lock (Edge/Chrome) captures Esc, Alt+Tab and the Windows key while
+   full screen, so Esc must be held to leave. If full screen is lost or the
+   window loses focus anyway, a blocking screen covers the test until the
+   student returns. The timer keeps running, as on test day. */
+function lockOn(){
+  S.locked = true;
+  const de = document.documentElement;
+  try{ if(de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen({ navigationUI:'hide' }).catch(()=>{}); }catch(e){}
+  try{ if(navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock().catch(()=>{}); }catch(e){}
+  lockScreen(false);
+}
+function lockOff(){
+  S.locked = false; lockScreen(false);
+  try{ if(navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); }catch(e){}
+  try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){}
+}
+function lockScreen(show){
+  let o = document.getElementById('lockov');
+  if(!o){
+    o = document.createElement('div'); o.id = 'lockov';
+    o.innerHTML = `<div class="lk"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="#fff"/></svg>
+      <h1>Your Device Is Locked</h1><p>You left the test window. Your test is still in progress and the timer is still running. Select <b>Return to Test</b> to continue.</p>
+      <button class="ybtn" id="lockret">Return to Test</button></div>`;
+    document.body.appendChild(o);
+    o.querySelector('#lockret').addEventListener('click', () => lockOn());
+  }
+  o.classList.toggle('on', !!show);
+}
+const lockShown = () => { const o = document.getElementById('lockov'); return !!(o && o.classList.contains('on')); };
+document.addEventListener('fullscreenchange', () => { if(S.locked && !document.fullscreenElement) lockScreen(true); });
+document.addEventListener('visibilitychange', () => { if(S.locked && document.hidden) lockScreen(true); });
+window.addEventListener('blur', () => { if(S.locked) setTimeout(() => { if(S.locked && !document.hasFocus()) lockScreen(true); }, 150); });
+document.addEventListener('contextmenu', e => { if(S.locked) e.preventDefault(); });
+
 /* ---------- test engine ---------- */
 function startTest(){
-  try{ const de = document.documentElement; if(de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(()=>{}); }catch(e){}
+  lockOn();
   const mk = (sec, mod, name, qs, min) => ({ type:'mod', sec, mod, name, qs, ms:min*60000, ans:[], marks:[], elim:[], hl:[] });
   S.mods = [ mk(1,1,'Reading and Writing',RW1,32), mk(1,2,'Reading and Writing',RW2,32), { type:'break', ms:10*60000 }, mk(2,1,'Math',M1,35), mk(2,2,'Math',M2,35) ];
   beginModule(0);
@@ -1686,6 +1728,7 @@ function finishTest(){
   const hist = store.get('tdp_hist', []);
   hist.push({ date: new Date().toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}), rw, rwn, m:mm, mn, ans: mods.map(m => m.ans.map(a => a===undefined ? null : a)) });
   store.set('tdp_hist', hist.slice(-15));
+  lockOff();
   go('done');
 }
 function done(){
@@ -1843,8 +1886,8 @@ const H = {
   closemodal(){ S.modal = null; render(); },
   saveprofile(){ ['name','email','center','address','date','arrival','doors','dob','reg','school','acc'].forEach(k => { const e = $('#p_'+k); if(e) P[k] = e.value; }); saveP(); S.modal = null; render(); },
   checkin(){ S.infoOk = true; S.pledge = ''; setStep(1); },
-  home(){ stopT(); S.modal = null; S.pop = null; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} if(S.screen === 'test' || S.screen === 'brk'){ S.modal = 'exit'; render(); return; } go('home'); },
-  exitapp(){ stopT(); S.modal = null; S.mods = null; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} go('home'); },
+  home(){ stopT(); S.modal = null; S.pop = null; if(S.screen !== 'test' && S.screen !== 'brk' && S.screen !== 'loading') lockOff(); if(S.screen === 'test' || S.screen === 'brk'){ S.modal = 'exit'; render(); return; } go('home'); },
+  exitapp(){ stopT(); S.modal = null; S.mods = null; lockOff(); go('home'); },
   'ci-next'(){ if(S.step === 8){ setStep(9); return; } setStep(S.step + 1); },
   'ci-back'(){ setStep(S.step - 1); },
   yn(t){ S.infoOk = t.value === '1'; render(); },
@@ -1906,6 +1949,7 @@ document.addEventListener('input', e => {
   }
 });
 document.addEventListener('keydown', e => {
+  if(lockShown()){ if(e.key === 'Enter') lockOn(); e.preventDefault(); return; }
   if(S.screen === 'test' && !S.modal){
     const typing = /INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'');
     if(e.target && e.target.id === 'cd' && e.key === 'Enter'){ calcEval(); return; }
