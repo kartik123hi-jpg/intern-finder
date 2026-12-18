@@ -37,3 +37,10 @@ The Windows installer is unsigned, so the first time Windows may show
 "Windows protected your PC": click More info, then Run anyway. It installs for
 the current user only (no admin), adds Desktop and Start menu shortcuts, and
 can be removed from Settings > Apps.
+
+### Small Windows installer (`Test-Day-Setup.exe`, about 175 KB)
+
+`desktop/installer-lite.nsi` builds a tiny installer that copies `index.html`
+to `%LOCALAPPDATA%\Programs\Test Day` and adds Desktop and Start menu
+shortcuts that open it in its own window using Edge (or Chrome) app mode.
+Rebuild with `python3 build.py` then `makensis desktop/installer-lite.nsi`.
