@@ -1,0 +1,49 @@
+{
+  "name": "test-day",
+  "productName": "Test Day",
+  "version": "1.0.0",
+  "description": "Offline digital SAT-style test day simulator",
+  "main": "main.js",
+  "author": "Test Day",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:mac": "electron-builder --mac zip --x64 --arm64"
+  },
+  "build": {
+    "appId": "app.testday.sim",
+    "productName": "Test Day",
+    "files": [
+      "main.js",
+      "app/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Test Day"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.education",
+      "identity": null,
+      "target": "zip"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "png2icons": "^2.0.1"
+  }
+}

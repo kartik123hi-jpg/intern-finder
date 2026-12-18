@@ -16,3 +16,7 @@ if bad:
     sys.exit('emoji/symbol characters found: ' + ' '.join(bad))
 (root / 'index.html').write_text(out, encoding='utf-8')
 print('wrote', root / 'index.html', len(out), 'bytes')
+desk = root / 'desktop' / 'app'
+if desk.is_dir():
+    (desk / 'index.html').write_text(out, encoding='utf-8')
+    print('copied to', desk / 'index.html')

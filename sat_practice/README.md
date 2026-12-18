@@ -16,3 +16,24 @@ Math Module 1 and 2 (22 questions, 35:00 each) → "Your test is complete, and y
 
 ## Editing
 Questions live in `src/data/*.js`, the app in `src/app.html`. Run `python3 build.py` to rebuild `index.html`.
+
+## Desktop app
+
+`desktop/` wraps the same `index.html` in Electron so it opens as its own app
+(own window and icon, no browser bar, F11 for full screen).
+
+Build (from `sat_practice/`):
+
+```
+python3 build.py                      # also copies index.html into desktop/app/
+cd desktop && npm install
+npm start                             # run it locally
+npx electron-builder --win dir --x64  # Windows app folder -> dist/win-unpacked
+makensis installer.nsi                # Windows installer -> dist/Test Day Setup 1.0.0.exe
+npx electron-builder --mac dir --arm64 --x64   # Mac .app bundles (unsigned)
+```
+
+The Windows installer is unsigned, so the first time Windows may show
+"Windows protected your PC": click More info, then Run anyway. It installs for
+the current user only (no admin), adds Desktop and Start menu shortcuts, and
+can be removed from Settings > Apps.
