@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Day Practice</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;color:#1a1a1a;background:#fff}
+button{font-family:inherit;cursor:pointer}
+#app{height:100%}
+.blue-bg{min-height:100%;background:#3a4cc4;display:flex;flex-direction:column;align-items:center;padding-top:60px;position:relative;overflow:hidden}
+.logo{color:#fff;font-size:34px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:26px}
+.logo svg{width:30px;height:30px}
+.card{background:#fff;border-radius:10px;padding:26px 16px;width:420px;max-width:92vw;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.card h2{text-align:center;margin:0 0 22px;font-size:22px}
+.btn{display:block;width:100%;border-radius:24px;padding:11px 14px;font-size:13px;font-weight:700;border:2px solid #222;background:#fff;color:#222;margin-bottom:12px}
+.btn.y{background:#ffd400;border-color:#ffd400}
+.btn:disabled{background:#e4e4e4;border-color:#e4e4e4;color:#888;cursor:default}
+.yellow{background:#ffd400;border:2px solid #ffd400;border-radius:20px;padding:9px 22px;font-weight:700;font-size:13px;color:#1a1a1a}
+.yellow:disabled{background:#e4e4e4;border-color:#e4e4e4;color:#888;cursor:default}
+.outline{background:#fff;border:2px solid #222;border-radius:20px;padding:9px 22px;font-weight:700;font-size:13px}
+.or{text-align:center;color:#555;font-size:12px;margin:6px 0 14px;display:flex;align-items:center;gap:10px}.or:before,.or:after{content:"";flex:1;border-top:1px solid #ddd}
+a.lnk{color:#2a3fc0;font-size:12px;text-decoration:underline;display:block;text-align:center;margin:8px 0;cursor:pointer}
+label.f{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+input.t{width:100%;padding:10px;border:1px solid #999;border-radius:4px;font-size:14px;font-family:inherit}
+input.t:focus{outline:2px solid #3a4cc4}
+.tag{position:fixed;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:10px;z-index:50;pointer-events:none}
+.tag.dark{color:#555;background:#eee}
+/* home */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 8%;background:#fff}
+.brand{color:#2a3fc0;font-weight:700;font-size:18px;display:flex;align-items:center;gap:6px}.brand svg{width:18px;height:18px}
+.hero{background:#e8ecfb;padding:34px 8% 30px}.hero h1{margin:0;font-size:38px;font-weight:300;color:#3a4cc4;max-width:600px}
+.sec{padding:18px 8%}
+.sec h3{font-size:24px;display:inline-block;margin:10px 18px 14px 0}
+.pill{display:inline-flex;border:1px solid #333;border-radius:14px;overflow:hidden;font-size:12px}.pill span{padding:3px 12px}.pill .on{background:#333;color:#fff}
+.tcard{border:1px solid #ddd;border-radius:8px;padding:18px;width:430px;max-width:100%;box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:13px;line-height:1.6}
+.tcard h4{margin:0 0 8px;font-size:15px}
+.modes{margin:12px 0;font-size:13px}.modes label{display:block;margin:4px 0}
+.checkrow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#18733a;font-weight:600}
+.past{margin-top:12px;font-size:13px}.past div{padding:6px 0;border-top:1px solid #eee}
+/* checkin */
+.ci{height:100%;display:flex;flex-direction:column;background:#fff}
+.ci-top{display:flex;justify-content:space-between;padding:14px 12%;font-size:13px}
+.ci-body{flex:1;overflow:auto;padding:10px 14%;text-align:left}
+.ci-body h1{text-align:center;font-weight:400;font-size:28px;margin:10px 0 28px}
+.ci-body ul{font-size:13px;line-height:1.55}
+.ci-foot{border-top:1px solid #ddd;padding:12px 8%;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:13px}
+.prog{height:5px;background:#ddd;border-radius:3px;margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;background:#3a4cc4}
+.lock{width:300px;margin:0 auto;border:1px solid #e3e3e3;border-radius:6px;padding:24px;text-align:center;font-size:13px;line-height:1.5}
+.lock .ic{font-size:70px;margin-bottom:8px}
+.cols{display:flex;gap:30px;font-size:13px}.cols>div{flex:1}
+textarea.pl{width:100%;height:100px;font-size:13px;padding:8px;border:1px solid #aaa;border-radius:4px;font-family:inherit}
+/* start code */
+.sc{height:100%;background:#d0dcdc;display:flex;flex-direction:column}
+.sc-top{display:flex;justify-content:space-between;padding:14px 12%;font-size:13px}
+.sc-mid{flex:1;text-align:center;padding-top:30px}
+.sc-mid h1{font-weight:400;font-size:28px;margin:0 0 24px}
+.codes{display:flex;gap:12px;justify-content:center;margin:34px 0 26px}
+.codes input{width:44px;height:48px;text-align:center;font-size:22px;border:1px solid #888;border-radius:4px;background:#fff;font-family:inherit}
+.codes input:focus{outline:2px solid #3a4cc4;border-color:#3a4cc4}
+.codes input.bad{border-color:#c00}
+.sc-help{margin:90px auto 0;width:350px;background:#e4ecec;border-radius:6px;padding:10px 14px;font-size:12px;text-align:left;display:flex;gap:10px;align-items:center}
+/* test */
+.test{height:100%;display:flex;flex-direction:column;background:#fff;position:relative}
+.hdr{background:#eef2fb;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:10px 20px 4px;height:70px;position:relative}
+.hdr .ttl{font-weight:700;font-size:15px}
+.hdr .dir{background:none;border:0;font-size:13px;padding:6px 0;font-weight:500}
+.tm{text-align:center}.tm .t{font-size:18px;font-weight:700;line-height:24px}
+.tm button{border:1px solid #222;border-radius:10px;background:#fff;font-size:10px;padding:1px 10px;font-weight:600}
+.tools{display:flex;justify-content:flex-end;gap:16px;font-size:11px}
+.tools button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:11px;gap:2px;padding:0 4px;color:#222}
+.tools button span.i{font-size:15px;line-height:16px}
+.stripe{height:3px;background:repeating-linear-gradient(90deg,#222 0 26px,#fff 26px 31px,#f4cf3c 31px 56px,#fff 56px 61px,#86d3ea 61px 86px,#fff 86px 91px,#e28a58 91px 116px,#fff 116px 121px,#222 121px 146px,#fff 146px 151px,#9aa0b8 151px 176px,#fff 176px 181px)}
+.panes{flex:1;display:grid;grid-template-columns:1fr 3px 1fr;min-height:0;position:relative}
+.divider{background:#222;position:relative}.divider:after{content:"";position:absolute;top:calc(50% - 7px);left:-5px;width:13px;height:14px;background:#222;border-radius:3px}
+.left{padding:40px 7% 20px 9%;overflow:auto;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.6}
+.right{padding:26px 8% 20px 7%;overflow:auto}
+.right.mathr{}
+.qbar{display:flex;align-items:center;background:#eef0f6;height:26px;margin-bottom:10px}
+.qnum{background:#111;color:#fff;font-weight:700;width:28px;height:26px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qbar .mk{background:none;border:0;font-size:12px;padding:0 10px;display:flex;align-items:center;gap:4px;height:100%}
+.qbar .mk.on{color:#c0392b;font-weight:700}
+.qbar .sp{flex:1}
+.qbar .abc{background:#fff;border:1px solid #333;border-radius:3px;font-size:10px;font-weight:700;margin-right:3px;padding:2px 3px;text-decoration:line-through}
+.qbar .abc.on{background:#2d3ea8;color:#fff}
+.stem{font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.5;margin:6px 0 14px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid #333;border-radius:6px;padding:9px 12px;margin:10px 0;cursor:pointer;font-family:Georgia,"Times New Roman",serif;font-size:15px;background:#fff;position:relative;min-height:38px}
+.opt:hover{background:#f6f8ff}
+.opt .ltr{flex:none;width:22px;height:22px;border:1.5px solid #333;border-radius:50%;font-family:Roboto,Arial,sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#fff}
+.opt.sel{border:2.5px solid #2d3ea8;background:#f5f7ff}.opt.sel .ltr{background:#2d3ea8;color:#fff;border-color:#2d3ea8}
+.opt.elim .otxt{text-decoration:line-through;color:#999}.opt.elim{border-color:#aaa}
+.opt .x{margin-left:auto;border:1px solid #333;border-radius:50%;width:20px;height:20px;font-size:11px;background:#fff;padding:0;line-height:1}
+.opt.elim .x{background:#333;color:#fff}
+.grid-in{margin-top:16px;font-family:Roboto,Arial,sans-serif;font-size:13px}
+.grid-in input{display:block;border:1.5px solid #333;border-radius:5px;padding:9px;font-size:17px;width:200px;margin:8px 0}
+.grid-in .pv{font-size:12px;color:#444}
+.ftr{background:#eef2fb;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;height:56px;position:relative}
+.ftr .nm{font-weight:600;font-size:14px}
+.qn{background:#111;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:700}
+.nav{display:flex;justify-content:flex-end;gap:10px}
+.nb{background:#2d3ea8;color:#fff;border:0;border-radius:18px;padding:9px 26px;font-weight:700;font-size:14px}
+.nb:disabled{opacity:.4;cursor:default}
+.dirp{position:absolute;top:62px;left:14px;width:480px;background:#fff;border:1px solid #888;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:14px 18px;z-index:20;font-size:13px;line-height:1.5}
+.menu{position:absolute;top:56px;right:14px;background:#fff;border:1px solid #888;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20;min-width:170px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 14px;font-size:13px}.menu button:hover{background:#eef2fb}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:8px;padding:24px;width:620px;max-width:94vw;max-height:90vh;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 6px;text-align:center;font-size:17px}
+.navmodal{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #888;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3);padding:18px 22px;width:560px;max-width:96vw;z-index:30;text-align:center}
+.legend{display:flex;justify-content:center;gap:20px;font-size:12px;margin:10px 0 14px;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:8px}
+.sq{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px}
+.sq.un{border:1.5px dashed #2d3ea8}.sq.an{background:#2d3ea8}.sq.rv{background:#c0392b}
+.qg{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-bottom:14px}
+.qg button{height:34px;border:1.5px dashed #2d3ea8;background:#fff;color:#2d3ea8;font-weight:700;font-size:14px;border-radius:3px;position:relative}
+.qg button.an{border-style:solid;background:#2d3ea8;color:#fff}
+.qg button.cur{outline:2px solid #111;outline-offset:2px}
+.qg button.rv:after{content:"";position:absolute;top:-4px;right:-3px;width:9px;height:12px;background:#c0392b;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.review{flex:1;overflow:auto;text-align:center;padding:30px 12%}
+.review h1{font-weight:400;font-size:28px;margin:0 0 8px}
+.review .qg{max-width:620px;margin:20px auto}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:6px;font-size:13px;z-index:80}
+.calc{position:absolute;right:30px;top:90px;width:230px;background:#fff;border:1px solid #666;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:25;padding:8px}
+.calc .h{font-size:12px;font-weight:700;display:flex;justify-content:space-between;margin-bottom:6px}
+.calc input{width:100%;font-size:18px;text-align:right;padding:6px;border:1px solid #999;margin-bottom:6px}
+.calc .k{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.calc .k button{padding:9px 0;font-size:15px;border:1px solid #bbb;background:#f4f4f6;border-radius:4px}
+.mid{height:100%;display:flex;align-items:center;justify-content:center;background:#eef2fb;text-align:center}
+.mid .box{background:#fff;border-radius:10px;padding:34px 44px;max-width:560px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.mid h1{font-weight:400;font-size:28px;margin:0 0 14px}
+.bt{font-size:54px;font-weight:300;margin:8px 0 18px}
+.done{height:100%;background:#1f2461;display:flex;flex-direction:column;align-items:center;color:#fff;position:relative}
+.done .dtop{align-self:stretch;background:#fff;color:#222;display:flex;justify-content:space-between;padding:12px 12%;font-size:13px}
+.done h1{margin:48px 0 6px;font-size:24px}
+.done .dc{background:#fff;color:#222;border-radius:4px;padding:30px 36px;margin:26px 0 20px;display:flex;gap:30px;align-items:center;width:350px;font-size:12px;line-height:1.5}
+canvas#cf{position:absolute;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="tag" id="tag">Practice tool &middot; not affiliated with any testing organization &middot; works offline</div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const r = (a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const sgn = (n,first)=> first ? (n<0?'−'+(-n):''+n) : (n<0?'− '+(-n):'+ '+n);
+const L = 'ABCD';
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z"/></svg>';
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+const fmtTime = ms => { const s=Math.max(0,Math.ceil(ms/1000)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+/* ---------- reading & writing bank: [passage, stem, correct, w1, w2, w3] ---------- */
+const S1='Which choice completes the text with the most logical and precise word or phrase?';
+const S2='Which choice completes the text so that it conforms to the conventions of Standard English?';
+const S3='Which choice completes the text with the most logical transition?';
+const S4='Which choice best states the main idea of the text?';
+const S5='Which choice most logically completes the text?';
+const RW1 = [
+ ['The ecologist\'s findings were ______; after ten years of data collection, no colleague could identify a single flaw in her methodology.',S1,'unimpeachable','tentative','ambiguous','sporadic'],
+ ['Because the mayor\'s plan required no new taxes, many residents found it ______, even though several economists doubted it would work.',S1,'appealing','baffling','offensive','tedious'],
+ ['The committee, along with several local volunteers, ______ planning the spring festival since March.',S2,'has been','have been','are','were'],
+ ['In 1928, Alexander Fleming noticed that mold had killed bacteria in a dish ______ accidental observation eventually led to the development of penicillin.',S2,'; this',', this',' this',', and, this'],
+ ['Many birds migrate south for the winter. ______ some species, such as the Arctic tern, travel nearly from one pole to the other.',S3,'In fact,','However,','Therefore,','Instead,'],
+ ['Sourdough bread depends on a starter, a living mixture of flour, water, wild yeast, and bacteria. Bakers feed the starter regularly, and its flavor changes with temperature, flour type, and the schedule of feedings. Because no two starters are identical, loaves made from different starters taste noticeably different, even when the recipe is the same.',S4,'A sourdough starter is a living culture whose individual character gives each baker\'s bread a distinct flavor.','Sourdough bread is easier to make than bread made with commercial yeast.','Bakers should feed their starters on a strict daily schedule.','Recipes for sourdough bread vary widely from region to region.'],
+ ['Researchers expected that urban pigeons would avoid busy intersections, since traffic noise can mask warning calls. Contrary to this expectation, the pigeons in the study fed in equal numbers at busy and quiet locations. This result suggests that',S5,'food availability may influence pigeons\' choices more strongly than noise does.','pigeons are unable to hear traffic noise.','busy intersections have less food than quiet streets.','pigeons prefer quiet streets to busy ones.'],
+ ['At first, scholars assumed the manuscript was a forgery because its ink contained a compound not used in the period. However, further chemical tests showed that the compound occurs naturally in a regional variety of oak gall, which the scribe likely used. The manuscript is now widely accepted as authentic.','Which choice best describes the overall structure of the text?','It presents an initial doubt about an object and then describes evidence that resolves it.','It compares two competing theories and then rejects both.','It describes a method and then lists its limitations.','It introduces a debate and then declines to take a side.'],
+ ['Some linguists argue that language shapes thought; others contend that this view ______ the human mind\'s capacity to reason independently of the words it knows.',S1,'underestimates','reinforces','reflects','clarifies'],
+ ['Marie Tharp\'s maps of the ocean floor, ______ she created in the 1950s with Bruce Heezen, revealed a vast underwater mountain range.',S2,'which','that','what','who'],
+ ['The new sensor is small enough to fit on a fingertip. ______ it can detect changes in humidity within a fraction of a second.',S3,'Moreover,','Nevertheless,','Previously,','Otherwise,'],
+ ['The playwright\'s early work was ______ by critics who later came to regard her as one of the most innovative voices of her generation.',S1,'overlooked','celebrated','imitated','funded'],
+ ['A team studying sleep found that participants who napped for twenty minutes after memorizing a list of words recalled more words the next day than participants who stayed awake. The team concluded that short naps may help consolidate new memories.','Which finding, if true, would most directly support the team\'s conclusion?','Brain scans showed that participants\' brains were active in ways linked to memory storage while they napped.','Participants who napped reported feeling more rested.','Participants who stayed awake read more words per minute.','Many participants said they usually take naps.'],
+ ['Each of the three experiments ______ designed to test a different hypothesis about soil acidity.',S2,'was','were','have been','are'],
+ ['When the lighthouse at Cape Marrow was automated in 1974, its keeper was no longer needed, and the cottage beside the tower fell into disrepair. Last year, a local trust restored the cottage and now rents it to visitors, using the income to maintain the tower itself.',S4,'A former keeper\'s cottage was restored and now helps fund the upkeep of the lighthouse.','Automation made lighthouses less reliable than they were before.','Visitors to Cape Marrow prefer cottages to hotels.','A local trust plans to automate more lighthouses.'],
+ ['Lena found the instructions so ______ that she had to read each step three times before she understood what was being asked.',S1,'convoluted','concise','thorough','cheerful'],
+ ['Early maps of the Pacific were often inaccurate. ______ navigators who relied on them frequently ended up far from their intended destinations.',S3,'Consequently,','Nevertheless,','In contrast,','Likewise,'],
+ ['Beekeepers know that a healthy hive ______ roughly fifty thousand bees in summer.',S2,'contains','contain','containing','to contain'],
+ ['Economist Dana Ruiz argues that remote work does not necessarily lower productivity. In her survey of 800 firms, those that allowed remote work had productivity growth similar to that of firms requiring in-office work. Ruiz would therefore most likely agree that',S5,'allowing remote work is unlikely, on its own, to determine how productive a firm is.','remote work always raises productivity.','in-office work is outdated.','productivity cannot be measured.'],
+ ['Though the novel\'s plot is ______, with few surprises, its vivid characters keep readers engaged to the final page.',S1,'predictable','chaotic','experimental','brief']
+];
+const RW2 = [
+ ['Researchers were ______ about the results of the first trial and decided to repeat it before publishing anything.',S1,'skeptical','oblivious','ecstatic','indifferent'],
+ ['The composer\'s later symphonies are noted for their ______: a single melody is often stated so plainly that listeners can hum it after one hearing.',S1,'simplicity','density','volume','obscurity'],
+ ['Neither the pilot nor the passengers ______ aware of the delay until the announcement.',S2,'were','was','is','has been'],
+ ['Students who finish early may leave the room ______ however, they must do so quietly.',S2,';',',',':',''],
+ ['The first prototype overheated within minutes. ______ the engineers redesigned the cooling system before building a second one.',S3,'As a result,','Meanwhile,','In contrast,','Likewise,'],
+ ['Octopuses are known for escaping tanks, opening jars, and solving puzzles. Neuroscientists note that most of an octopus\'s neurons are located in its arms rather than its head, which may allow each arm to explore and respond semi-independently. This arrangement differs sharply from the centralized brains of mammals.',S4,'The octopus\'s unusual nervous system, with neurons spread through its arms, may help explain its problem-solving abilities.','Octopuses are more intelligent than most mammals.','Octopuses escape tanks because their arms are strong.','Neuroscientists have been unable to study octopus brains.'],
+ ['Ancient Roman concrete has endured for two thousand years in harbors, while modern concrete in similar settings often degrades within decades. Researchers found that Roman concrete contains small white lumps of lime that can fill cracks when water seeps in. This suggests that',S5,'Roman concrete may have been able to repair its own cracks over time.','modern concrete is stronger than Roman concrete.','Roman harbors were built in calm water.','lime weakens concrete.'],
+ ['In her essay, the author recalls her grandmother\'s kitchen: the scent of cardamom, the clatter of steel pots, the radio always tuned to the same station. She then reflects that these sensory details, rather than any recipe, are what she tries to recreate each time she cooks.','Which choice best describes the function of the second sentence?','It explains why the details described in the first sentence matter to the author.','It contradicts the claim made in the first sentence.','It introduces a topic unrelated to the first sentence.','It provides a statistic that supports the first sentence.'],
+ ['Because the species is found on only one small island, conservationists consider it especially ______ to habitat loss.',S1,'vulnerable','resistant','indifferent','immune'],
+ ['The student\'s essay, along with two others, ______ selected for the regional anthology.',S2,'was','were','have been','are'],
+ ['Solar panels have become far cheaper over the past decade. ______ they remain out of reach for many low-income households because of upfront installation costs.',S3,'Even so,','For example,','As a result,','Specifically,'],
+ ['The chef\'s menu is deliberately ______: it offers only four dishes, each prepared with ingredients from within twenty miles.',S1,'limited','sprawling','arbitrary','inconsistent'],
+ ['A city introduced free bus fares on weekends. Over the next year, weekend ridership rose 30 percent while weekday ridership was unchanged. A city official claims the policy attracted new riders rather than merely shifting existing ones.','Which finding, if true, would most directly support the official\'s claim?','Surveys showed that most new weekend riders had rarely used the bus before.','Weekday ridership was higher than weekend ridership.','Several other cities offer free weekend fares.','Bus drivers preferred weekend shifts.'],
+ ['Having reviewed the data for months, ______',S2,'the biologist concluded that the population had begun to recover.','the conclusion of the biologist was that the population had begun to recover.','a recovery in the population was what the biologist concluded.','the population\'s recovery was the biologist\'s conclusion.'],
+ ['Artist Wen Li layers translucent sheets of paper, each cut in a different pattern, so that the finished piece appears to change as viewers move around it. Li says she wants her work to remind people that no object looks the same from every angle.',S4,'Wen Li makes layered paper works whose appearance shifts with the viewer\'s position, reflecting her interest in changing perspectives.','Wen Li prefers paper to every other art material.','Wen Li\'s work is difficult for viewers to see clearly.','Wen Li learned paper cutting from her family.'],
+ ['The mountain village remains ______ even in the age of satellites and smartphones; the nearest paved road is a six-hour walk away.',S1,'isolated','crowded','prosperous','familiar'],
+ ['Dr. Okafor\'s first experiment failed to produce the expected compound. ______ she adjusted the temperature and tried again, and this time it worked.',S3,'Nevertheless,','Therefore,','Similarly,','Specifically,'],
+ ['The festival, ______ began as a small street fair, now draws thousands of visitors each year.',S2,'which','it','that','who'],
+ ['Fossil evidence shows that Archaeopteryx had feathers like modern birds but also teeth and a long bony tail like many dinosaurs. Paleontologists therefore describe it as a transitional form. This description is justified because Archaeopteryx',S5,'displays features of both dinosaurs and modern birds.','was larger than any modern bird.','lived after the dinosaurs disappeared.','could not fly.'],
+ ['The senator\'s speech was widely praised for its ______; she addressed every objection directly and left no question unanswered.',S1,'thoroughness','ambiguity','brevity','irony']
+];
+
+/* ---------- math generators ---------- */
+function numChoices(ans, fmt){
+  fmt = fmt || (x=>String(x));
+  const set=new Set([ans]); const ds=shuffle([1,-1,2,-2,3,-3,4,-4,5,-5,6,10,-10]);
+  for(const d of ds){ if(set.size>=4)break; set.add(ans+d); }
+  const arr=shuffle([...set]);
+  return {opts:arr.map(fmt), correct:arr.indexOf(ans)};
+}
+const MT = [
+ ()=>{const a=r(2,9),x=r(-6,12),b=r(-15,20);return{stem:`If ${a}x ${sgn(b)} = ${a*x+b}, what is the value of <i>x</i>?`,ans:x};},
+ ()=>{const p=[10,20,25,40,50,60,75][r(0,6)],n=r(2,30)*20;return{stem:`What is ${p}% of ${n}?`,ans:p*n/100};},
+ ()=>{let m=r(-5,6);if(!m)m=3;const x1=r(-4,5),y1=r(-6,8),dx=r(1,4);return{stem:`A line in the <i>xy</i>-plane passes through the points (${x1}, ${y1}) and (${x1+dx}, ${y1+m*dx}). What is the slope of the line?`,ans:m};},
+ ()=>{const m=r(8,30);let d=[r(-6,6),r(-6,6),r(-6,6),r(-6,6)];d.push(-d.reduce((a,b)=>a+b,0));const v=shuffle(d.map(x=>m+x));return{stem:`The mean of the five numbers ${v.join(', ')} is what value?`,ans:m};},
+ ()=>{let x=r(2,15),y=r(1,x-1);return{stem:`If <i>x</i> + <i>y</i> = ${x+y} and <i>x</i> − <i>y</i> = ${x-y}, what is the value of <i>x</i>?`,ans:x};},
+ ()=>{const p=r(1,9),q=-r(1,8);const b=-(p+q),c=p*q;return{stem:`What is the sum of the solutions to the equation <i>x</i>² ${sgn(b)}<i>x</i> ${sgn(c)} = 0?`,ans:p+q};},
+ ()=>{const a=r(1,4),b=r(-5,6),c=r(-9,9),k=r(-3,4);return{stem:`The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = ${a}<i>x</i>² ${sgn(b)}<i>x</i> ${sgn(c)}. What is the value of <i>f</i>(${k})?`,ans:a*k*k+b*k+c};},
+ ()=>{const w=r(3,12),d=r(2,6);return{stem:`The length of a rectangle is ${d} more than its width. The perimeter of the rectangle is ${4*w+2*d} centimeters. What is the width, in centimeters, of the rectangle?`,ans:w};},
+ ()=>{const a=r(3,12),h=r(2,5);return{stem:`A machine produces ${a} parts per minute. At this rate, how many parts will the machine produce in ${h} hours?`,ans:a*60*h};},
+ ()=>{const f=r(10,60),m=r(8,25),n=r(3,12);return{stem:`A gym charges a one-time joining fee of $${f} plus $${m} per month. What is the total cost, in dollars, for ${n} months of membership?`,ans:f+m*n};},
+ ()=>{const n=r(4,40);return{stem:`The sum of three consecutive integers is ${3*n+3}. What is the least of the three integers?`,ans:n};},
+ ()=>{const k=r(2,9);return{stem:`A circle has a radius of ${k}. What is the area of the circle?`,ans:k*k,fmt:x=>x+'π',nogrid:true};}
+];
+function genMath(n){
+  const gridAt=new Set(shuffle([...Array(n).keys()].slice(4)).slice(0,Math.round(n*.27)));
+  const order=[];while(order.length<n)order.push(...shuffle([...Array(MT.length).keys()]));
+  return Array.from({length:n},(_,i)=>{
+    let t=MT[order[i]](); let grid=gridAt.has(i)&&!t.nogrid;
+    if(grid) return {type:'grid',stem:t.stem,answer:String(t.ans)};
+    const c=numChoices(t.ans,t.fmt); return {type:'mc',stem:t.stem,opts:c.opts,correct:c.correct,math:true};
+  });
+}
+function buildRW(bank){
+  return bank.map(b=>{
+    const opts=[b[2],b[3],b[4],b[5]]; const order=shuffle([0,1,2,3]);
+    return {type:'mc',passage:b[0],stem:b[1],opts:order.map(i=>opts[i]),correct:order.indexOf(0)};
+  });
+}
+function gradeGrid(inp, ans){
+  let s=String(inp||'').trim().replace(/\s/g,''); if(!s)return false;
+  let v; if(s.includes('/')){const [a,b]=s.split('/').map(Number); v=a/b;} else v=Number(s);
+  return Math.abs(v-Number(ans))<1e-6;
+}
+
+/* ---------- state ---------- */
+const S = { screen:'signin', user:'', mode:'quick', mods:[], mi:0, qi:0, view:'q', endAt:0, timer:null, hideTimer:false,
+            elimMode:false, navOpen:false, dirOpen:false, menuOpen:false, refOpen:false, calcOpen:false, shownWarn:false, breakEnd:0 };
+const past = () => JSON.parse(localStorage.getItem('tdp_past')||'[]');
+
+function render(){
+  const f = {signin,student,home,ci1,ci2,ci3,ci4,startcode,test,intro,brk,done}[S.screen];
+  app.innerHTML = f();
+  document.getElementById('tag').className='tag'+(['home','ci1','ci2','ci3','ci4','intro','brk'].includes(S.screen)?' dark':'');
+  document.getElementById('tag').style.display=S.screen==='test'?'none':'';
+  const af = app.querySelector('[autofocus]'); if(af) af.focus();
+  if(S.screen==='startcode') bindCode();
+  if(S.screen==='done') confetti();
+  if(S.screen==='test') tick();
+}
+function go(s){ S.screen=s; render(); window.scrollTo(0,0); }
+
+/* ---------- screens ---------- */
+function signin(){ return `<div class="blue-bg"><div class="logo">${STAR}Test Day Practice</div>
+ <div class="card"><h2>Sign In</h2>
+ <button class="btn y" data-act="ticket">Use a sign-in ticket from your school</button>
+ <div class="or">OR</div>
+ <button class="btn" data-act="student">Sign in with a student account</button>
+ <a class="lnk" style="margin-top:18px">I'm an educator</a><a class="lnk">Need help signing in?</a></div></div>`; }
+function student(){ return `<div class="blue-bg"><div class="logo">${STAR}Test Day Practice</div>
+ <div class="card"><a class="lnk" style="text-align:left;text-decoration:none;color:#222" data-act="back-signin">‹ Back</a>
+ <h2>Sign In with a Student Account</h2>
+ <label class="f">Email Address</label><input class="t" id="em" autofocus oninput="chk()">
+ <label class="f">Password</label><input class="t" id="pw" type="password" oninput="chk()">
+ <a class="lnk" style="text-align:left">Forgot password?</a>
+ <button class="btn" id="sub" disabled style="margin-top:20px" data-act="login">Submit</button>
+ <p style="font-size:11px;color:#666;text-align:center;margin:6px 0 0">Practice only &mdash; type anything. Nothing is sent anywhere.</p></div></div>`; }
+window.chk = ()=>{ $('#sub').disabled = !($('#em').value.trim() && $('#pw').value); };
+
+function home(){
+  const name = S.user||'Student'; const p = past();
+  const d = new Date(); d.setDate(d.getDate()+0);
+  const ds = d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  return `<div><div class="topbar"><div class="brand">${STAR}Test Day Practice</div><div>${name} &nbsp;◉</div></div>
+  <div class="hero"><h1>Welcome to your practice test day!</h1></div>
+  <div class="sec"><h3>Your Tests</h3><span class="pill"><span class="on">✓ Active</span><span>Past</span></span><br>
+   <div class="tcard"><h4>SAT (Practice)</h4>
+    <b>Date:</b> ${ds}<br><b>Arrival Time:</b> 7:45 a.m.<br><b>Doors Close:</b> 8:00 a.m.<br><br>
+    <b>Testing Accommodations:</b><br>You have no approved accommodations for this test.
+    <div class="modes"><b>Practice length</b>
+     <label><input type="radio" name="mode" value="quick" ${S.mode==='quick'?'checked':''} data-act="mode"> Quick &mdash; shortened timers (10 min per module, 2 min break)</label>
+     <label><input type="radio" name="mode" value="full" ${S.mode==='full'?'checked':''} data-act="mode"> Full timers &mdash; 32 / 32 min reading &amp; writing, 10 min break, 35 / 35 min math</label></div>
+    <div class="checkrow"><span>✓ On test day, don't wait for your proctor. Check in right away.</span><button class="yellow" data-act="checkin">Check In Now</button></div></div>
+   ${p.length?`<div class="past"><b>Past practice tests</b>${p.slice(-5).reverse().map(x=>`<div>${x.date} &mdash; R&amp;W ${x.rw}/${x.rwn} &middot; Math ${x.m}/${x.mn}</div>`).join('')}</div>`:''}
+  </div></div>`;
+}
+function ciShell(step,total,title,body,nextDisabled){
+  return `<div class="ci"><div class="ci-top"><span>ⓘ Help</span><span data-act="home" style="cursor:pointer">Return to Home ⌂</span></div>
+  <div class="ci-body"><h1>${title}</h1>${body}</div>
+  <div class="ci-foot"><div><button class="outline" data-act="ci-back">Back</button></div>
+   <div style="text-align:center">Step ${step} of ${total}<div class="prog"><i style="width:${step/total*100}%"></i></div></div>
+   <div style="text-align:right"><button class="yellow" id="cinext" data-act="ci-next" ${nextDisabled?'disabled':''}>Next</button></div></div></div>`;
+}
+function ci1(){ return ciShell(1,4,'Confirm Your Details',`<div style="max-width:420px;margin:0 auto;font-size:14px;line-height:1.9"><p><b>Name:</b> ${S.user||'Student'}<br><b>Test:</b> SAT (Practice)<br><b>Test center:</b> Practice Room 101<br><b>Seat:</b> 14</p><p style="font-size:12px;color:#555">Make sure these details match your admission ticket. In the real check-in you'd also confirm your name and photo ID with the proctor.</p></div>`); }
+function ci2(){ return ciShell(2,4,'Digital Test Security',`<p style="font-size:13px"><b>You're bound by the following rules for today's exam:</b></p>
+ <ul><li>You may not give or receive help during the exam. You may not share or post anything related to this exam.</li>
+ <li>Your answers must be entirely your own.</li>
+ <li>If you attempt to cheat, your score will be canceled, and you may be disqualified from future exams.</li></ul>
+ <div class="cols"><div><b>Test Security Pledge</b><p>I am the person who is supposed to take this exam. I agree to follow the rules above and understand what will happen if I break them.</p></div>
+ <div><b>Retype the Test Security Pledge:</b><br><textarea class="pl" id="pledge" autofocus oninput="pl()"></textarea></div></div>`,true); }
+window.pl = ()=>{ const t=$('#pledge').value.trim().toLowerCase().replace(/\s+/g,' '); $('#cinext').disabled = t !== 'i am the person who is supposed to take this exam. i agree to follow the rules above and understand what will happen if i break them.'; };
+function ci3(){ return ciShell(3,4,'Wait for Your Proctor',`<div class="lock"><div class="ic">🧑‍🏫</div><b>Check-in complete.</b><br><br>Wait quietly at your seat. Your proctor will tell you when to begin. Keep your phone and other devices put away.</div>`); }
+function ci4(){ return ciShell(4,4,"We're About to Lock Your Device",`<div class="lock"><div class="ic">🔒</div><b>If you have any other apps or software running, please exit out of them now.</b><br><br>If you attempt to use other programs or apps during the exam, your scores will be canceled.<br><br>Click <b>Next</b> now to complete check-in.</div>`); }
+function startcode(){ return `<div class="sc"><div class="sc-top"><span>ⓘ Help</span><span data-act="home" style="cursor:pointer">Return to Home ⌂</span></div>
+ <div class="sc-mid"><h1>Start Code</h1><div style="font-size:13px;line-height:1.8">Enter your start code now to begin testing. Good luck!<br>The start code contains <b>numbers only</b></div>
+ <div class="codes">${[0,1,2,3,4,5].map(i=>`<input maxlength="1" inputmode="numeric" data-i="${i}" ${i===0?'autofocus':''}>`).join('')}</div>
+ <button class="yellow" id="startbtn" disabled data-act="starttest">Start Test</button>
+ <div class="sc-help"><span style="font-size:22px">📋</span><span>You can <a style="color:#2a3fc0;text-decoration:underline;cursor:pointer" data-act="rev">review the instructions</a> that the proctor reads aloud.<br><span style="color:#555">Practice tip: type any 6 digits.</span></span></div></div></div>`; }
+function bindCode(){
+  const ins=[...document.querySelectorAll('.codes input')];
+  const upd=()=>{ $('#startbtn').disabled = !ins.every(i=>i.value); };
+  ins.forEach((el,i)=>{
+    el.addEventListener('input',()=>{ el.value=el.value.replace(/\D/g,'').slice(-1); el.classList.toggle('bad',false); if(el.value&&i<5)ins[i+1].focus(); upd(); });
+    el.addEventListener('keydown',e=>{
+      if(e.key==='Backspace'&&!el.value&&i>0){ins[i-1].focus();ins[i-1].value='';upd();}
+      if(e.key==='Enter'&&!$('#startbtn').disabled) startTest();
+      if(/^[a-zA-Z]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey){ el.classList.add('bad'); toast('The start code contains numbers only'); }
+    });
+    el.addEventListener('paste',e=>{ e.preventDefault(); const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); t.split('').forEach((c,k)=>ins[k].value=c); (ins[Math.min(t.length,5)]).focus(); upd(); });
+  });
+}
+
+/* ---------- test ---------- */
+function startTest(){
+  const quick=S.mode==='quick';
+  const m=(sec,mod,name,qs,min)=>({type:'mod',sec,mod,name,qs,ms:(quick?10:min)*60000,ans:[],marks:[],elim:[],hl:[]});
+  S.mods=[ m(1,1,'Reading and Writing',buildRW(RW1),32), m(1,2,'Reading and Writing',buildRW(RW2),32),
+           {type:'break',ms:(quick?2:10)*60000},
+           m(2,1,'Math',genMath(22),35), m(2,2,'Math',genMath(22),35) ];
+  S.mi=0; beginModule(0);
+}
+function beginModule(i){
+  clearInterval(S.timer); S.mi=i; const m=S.mods[i];
+  if(m.type==='break'){ S.breakEnd=Date.now()+m.ms; S.screen='brk'; render(); S.timer=setInterval(btick,300); return; }
+  S.qi=0; S.view='q'; S.elimMode=false; S.navOpen=S.dirOpen=S.menuOpen=S.refOpen=S.calcOpen=false; S.shownWarn=false;
+  S.endAt=Date.now()+m.ms; S.screen='test'; render(); S.timer=setInterval(tick,300);
+}
+function tick(){
+  if(S.screen!=='test')return; const left=S.endAt-Date.now(); const el=$('#tm'); if(el) el.textContent=fmtTime(left);
+  if(left<=5*60000&&!S.shownWarn&&S.mods[S.mi].ms>6*60000){S.shownWarn=true;toast('5 minutes remaining');}
+  if(left<=0) finishModule();
+}
+function btick(){ const left=S.breakEnd-Date.now(); const el=$('#bt'); if(el) el.textContent=fmtTime(left); if(left<=0) nextAfter(); }
+function finishModule(){
+  clearInterval(S.timer); const next=S.mods[S.mi+1];
+  if(!next){ finishTest(); return; }
+  if(next.type==='break'){ beginModule(S.mi+1); return; }
+  S.screen='intro'; S.introFor=S.mi+1; render();
+}
+function nextAfter(){ clearInterval(S.timer); const next=S.mods[S.mi+1]; if(!next){finishTest();return;} S.screen='intro'; S.introFor=S.mi+1; render(); }
+function isAns(m,i){ const a=m.ans[i]; return a!==undefined&&a!==''&&a!==null; }
+function finishTest(){
+  clearInterval(S.timer); let rw=0,rwn=0,mm=0,mn=0;
+  S.mods.filter(x=>x.type==='mod').forEach(m=>m.qs.forEach((q,i)=>{
+    const ok = q.type==='mc' ? m.ans[i]===q.correct : gradeGrid(m.ans[i],q.answer);
+    if(m.name==='Math'){mn++;if(ok)mm++;}else{rwn++;if(ok)rw++;}
+  }));
+  const p=past(); p.push({date:new Date().toLocaleString(),rw,rwn,m:mm,mn}); localStorage.setItem('tdp_past',JSON.stringify(p.slice(-20)));
+  S.result={rw,rwn,mm,mn}; go('done');
+}
+function qgrid(m){
+  return `<div class="qg">${m.qs.map((q,i)=>`<button data-act="goq" data-i="${i}" class="${isAns(m,i)?'an':''} ${m.marks[i]?'rv':''} ${S.view==='q'&&i===S.qi?'cur':''}">${i+1}</button>`).join('')}</div>`;
+}
+function test(){
+  const m=S.mods[S.mi], q=m.qs[S.qi], n=m.qs.length, isMath=m.name==='Math';
+  const title=`Section ${m.sec}, Module ${m.mod}: ${m.name}`;
+  const header=`<div class="hdr"><div><div class="ttl">${title}</div><button class="dir" data-act="dir">Directions ⌄</button></div>
+   <div class="tm"><div class="t" id="tm">${S.hideTimer?'':fmtTime(S.endAt-Date.now())}</div><button data-act="hidet">${S.hideTimer?'Show':'Hide'}</button></div>
+   <div class="tools">${isMath?`<button data-act="calc"><span class="i">▦</span>Calculator</button><button data-act="ref"><span class="i">📐</span>Reference</button>`:''}
+    <button data-act="hl"><span class="i">✎</span>Highlights &amp; Notes</button><button data-act="menu"><span class="i">⋮</span>More</button></div></div><div class="stripe"></div>`;
+  let body;
+  if(S.view==='review'){
+    body=`<div class="review"><h1>Check Your Work</h1><div style="font-size:13px">On test day, you won't be able to go back to this module once you move on.</div>
+     <div class="legend"><span><span class="sq un"></span>Unanswered</span><span><span class="sq an"></span>Answered</span><span><span class="sq rv"></span>For Review</span></div>${qgrid(m)}</div>`;
+  } else {
+    const sel=m.ans[S.qi], el=m.elim[S.qi]||[];
+    let opts='';
+    if(q.type==='mc') opts=q.opts.map((o,i)=>`<div class="opt ${sel===i?'sel':''} ${el.includes(i)?'elim':''}" data-act="pick" data-i="${i}"><span class="ltr">${L[i]}</span><span class="otxt">${o}</span>${S.elimMode?`<button class="x" data-act="elim" data-i="${i}">${el.includes(i)?'↺':'✕'}</button>`:''}</div>`).join('');
+    else opts=`<div class="grid-in"><b>Student-produced response</b><br>Enter your answer. You can type a whole number, decimal, or fraction (like 3/4).<input id="gi" value="${(sel||'').toString().replace(/"/g,'')}" autocomplete="off" oninput="gin(this.value)"><div class="pv">Answer preview: <b id="gpv">${sel||''}</b></div></div>`;
+    const leftHTML = isMath ? `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.6">${q.stem}</div>` : (m.hl[S.qi]||q.passage);
+    const rightStem = isMath ? (q.type==='mc'?'Which choice is correct?':'') : q.stem;
+    body=`<div class="panes"><div class="left" id="lp">${leftHTML}</div><div class="divider"></div>
+      <div class="right"><div class="qbar"><div class="qnum">${S.qi+1}</div>
+       <button class="mk ${m.marks[S.qi]?'on':''}" data-act="mark">${m.marks[S.qi]?'🔖':'🏷'} Mark for Review</button><div class="sp"></div>
+       ${q.type==='mc'?`<button class="abc ${S.elimMode?'on':''}" data-act="elimmode" title="Cross out answer choices">ABC</button>`:''}</div>
+       <div class="stripe" style="opacity:.0;height:0"></div>
+       ${rightStem?`<div class="stem">${rightStem}</div>`:''}${opts}</div></div>`;
+  }
+  const last=S.qi===n-1;
+  const footer=`<div class="stripe"></div><div class="ftr"><div class="nm">${S.user||'Student'}</div>
+   <button class="qn" data-act="qnav">${S.view==='review'?'Review Page':`Question ${S.qi+1} of ${n}`} ⌃</button>
+   <div class="nav">${(S.view==='q'&&S.qi>0)||S.view==='review'?'<button class="nb" data-act="back">Back</button>':''}<button class="nb" data-act="next">Next</button></div>
+   ${S.navOpen?`<div class="navmodal"><b style="font-size:15px">${title} Questions</b>
+     <div class="legend"><span>📍 Current</span><span><span class="sq un"></span>Unanswered</span><span><span class="sq rv"></span>For Review</span></div>${qgrid(m)}
+     <button class="outline" data-act="gorev">Go to Review Page</button></div>`:''}</div>`;
+  const dir=S.dirOpen?`<div class="dirp"><b>${title}</b><br><br>${isMath?'The questions in this section address a number of important math skills. Use of a calculator is permitted. Unless otherwise indicated, all variables and expressions represent real numbers, and figures are drawn to scale. For multiple-choice questions, solve each problem and choose the best answer. For student-produced response questions, enter your answer in the box.':'The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s). All questions in this section are multiple-choice with four answer choices. Each question has a single best answer.'}</div>`:'';
+  const menu=S.menuOpen?`<div class="menu"><button data-act="exit">Exit practice test</button></div>`:'';
+  const ref=S.refOpen?`<div class="modal-bg" data-act="closeref"><div class="modal" onclick="event.stopPropagation()"><h3>Reference Sheet</h3><div style="font-size:13px;line-height:1.8">Area of a circle: A = πr² &nbsp;|&nbsp; Circumference: C = 2πr<br>Area of a rectangle: A = ℓw &nbsp;|&nbsp; Area of a triangle: A = ½bh<br>Pythagorean theorem: a² + b² = c²<br>Special right triangles: 30°-60°-90° → x, x√3, 2x &nbsp;|&nbsp; 45°-45°-90° → s, s, s√2<br>Volume of a rectangular prism: V = ℓwh &nbsp;|&nbsp; of a cylinder: V = πr²h<br>The number of degrees of arc in a circle is 360. The sum of the angles in a triangle is 180.</div><div style="text-align:center;margin-top:14px"><button class="yellow" data-act="closeref">Close</button></div></div></div>`:'';
+  const calc=S.calcOpen?`<div class="calc"><div class="h"><span>Calculator</span><button data-act="calc" style="border:0;background:none">✕</button></div><input id="cd" placeholder="0" onkeydown="if(event.key==='Enter')calcEq()"><div class="k">${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','^','+','(',')','C','='].map(k=>`<button data-act="ck" data-k="${k}">${k==='*'?'×':k==='/'?'÷':k}</button>`).join('')}</div></div>`:'';
+  return `<div class="test">${header}${body}${footer}${dir}${menu}${ref}${calc}</div>`;
+}
+window.gin = v=>{ const m=S.mods[S.mi]; m.ans[S.qi]=v; const p=$('#gpv'); if(p)p.textContent=v; };
+window.calcEq = ()=>{ const d=$('#cd'); const e=d.value.replace(/\^/g,'**'); if(/^[0-9+\-*/().\s*]+$/.test(e)){ try{ d.value=String(Number(Function('"use strict";return ('+e+')')().toFixed(10))); }catch(_){d.value='Error';} } };
+
+function intro(){ const m=S.mods[S.introFor];
+  return `<div class="mid"><div class="box"><h1>Section ${m.sec}, Module ${m.mod}: ${m.name}</h1><p style="line-height:1.6;font-size:14px">The previous module is over and can't be reopened.<br>You will have <b>${Math.round(m.ms/60000)} minutes</b> and <b>${m.qs.length} questions</b> in this module.${S.introFor===3?'<br>A calculator is allowed.':''}</p><br><button class="yellow" data-act="begin">Begin Module</button></div></div>`; }
+function brk(){ return `<div class="mid"><div class="box"><h1>Break</h1><div style="font-size:13px">Remaining break time</div><div class="bt" id="bt">${fmtTime(S.breakEnd-Date.now())}</div>
+  <ul style="text-align:left;font-size:13px;line-height:1.7"><li>You may leave the room to use the restroom or have a snack.</li><li>You may not access your phone or any study materials.</li><li>When the break ends, testing resumes automatically.</li></ul><br>
+  <button class="yellow" data-act="resume">Resume Testing</button></div></div>`; }
+function done(){ const x=S.result||{};
+  return `<div class="done"><div class="dtop"><span>ⓘ Help</span><span data-act="home" style="cursor:pointer">Return to Home ⌂</span></div><canvas id="cf"></canvas>
+  <h1>Congratulations!</h1><div style="font-weight:700;font-size:13px">Your test is complete, and your answers have been submitted.</div>
+  <div class="dc"><div style="font-size:70px">💻</div><div><b>Raise your hand,</b> and your proctor will dismiss you.<br><br><b>Please be quiet;</b> other students may still be testing.<br><br>Go to <b>My SAT</b> to see when your scores will be available.<br><br><span style="color:#555">Practice result: R&amp;W ${x.rw}/${x.rwn} &middot; Math ${x.mm}/${x.mn}</span></div></div>
+  <button class="yellow" data-act="home">Return to Homepage</button></div>`; }
+function confetti(){
+  const c=$('#cf'); if(!c)return; c.width=innerWidth; c.height=innerHeight; const g=c.getContext('2d');
+  const cols=['#f4cf3c','#e56bb0','#86d3ea','#fff','#e28a58']; const ps=Array.from({length:90},()=>({x:Math.random()*c.width,y:Math.random()*-c.height,w:5+Math.random()*4,h:8+Math.random()*6,v:1+Math.random()*2.2,c:cols[r(0,4)],a:Math.random()*6}));
+  let f=0; (function loop(){ if(S.screen!=='done')return; g.clearRect(0,0,c.width,c.height); ps.forEach(p=>{p.y+=p.v;p.a+=.04;if(p.y>c.height)p.y=-10; g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(0,0,p.w,p.h);g.restore();}); requestAnimationFrame(loop); })();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]'); if(!t) { if(S.screen==='test'&&(S.navOpen||S.dirOpen||S.menuOpen)&&!e.target.closest('.navmodal,.dirp,.menu')){S.navOpen=S.dirOpen=S.menuOpen=false;render();} return; }
+  const a=t.dataset.act, i=+t.dataset.i; const m=S.mods[S.mi];
+  switch(a){
+   case 'ticket': case 'student': go('student'); break;
+   case 'back-signin': go('signin'); break;
+   case 'login': S.user=($('#em').value.split('@')[0]||'Student'); go('home'); break;
+   case 'mode': S.mode=t.value; break;
+   case 'checkin': go('ci1'); break;
+   case 'home': clearInterval(S.timer); go('home'); break;
+   case 'ci-next': { const order=['ci1','ci2','ci3','ci4','startcode']; go(order[order.indexOf(S.screen)+1]); break; }
+   case 'ci-back': { const order=['home','ci1','ci2','ci3','ci4']; go(order[order.indexOf(S.screen)-1]); break; }
+   case 'rev': toast('Practice: the proctor reads the test instructions aloud here.'); break;
+   case 'starttest': startTest(); break;
+   case 'begin': beginModule(S.introFor); break;
+   case 'resume': nextAfter(); break;
+   case 'hidet': S.hideTimer=!S.hideTimer; render(); break;
+   case 'dir': S.dirOpen=!S.dirOpen; S.menuOpen=false; S.navOpen=false; render(); break;
+   case 'menu': S.menuOpen=!S.menuOpen; S.dirOpen=false; S.navOpen=false; render(); break;
+   case 'exit': if(confirm('Exit this practice test?')){clearInterval(S.timer);go('home');} else {S.menuOpen=false;render();} break;
+   case 'ref': S.refOpen=true; render(); break;
+   case 'closeref': S.refOpen=false; render(); break;
+   case 'calc': S.calcOpen=!S.calcOpen; render(); break;
+   case 'ck': { const d=$('#cd'); const k=t.dataset.k; if(k==='C')d.value=''; else if(k==='=')calcEq(); else d.value+=k; break; }
+   case 'hl': { const sel=getSelection(); const lp=$('#lp'); if(sel&&!sel.isCollapsed&&lp&&lp.contains(sel.anchorNode)&&lp.contains(sel.focusNode)){ try{ const mk=document.createElement('mark'); mk.style.background='#ffe97a'; sel.getRangeAt(0).surroundContents(mk); m.hl[S.qi]=lp.innerHTML; sel.removeAllRanges(); }catch(_){toast('Select text within a single paragraph');} } else toast('Select some passage text first, then click Highlights & Notes'); break; }
+   case 'pick': m.ans[S.qi]=i; render(); break;
+   case 'elimmode': S.elimMode=!S.elimMode; render(); break;
+   case 'elim': { const el=m.elim[S.qi]=m.elim[S.qi]||[]; const k=el.indexOf(i); k>=0?el.splice(k,1):el.push(i); render(); e.stopPropagation(); break; }
+   case 'mark': m.marks[S.qi]=!m.marks[S.qi]; render(); break;
+   case 'qnav': S.navOpen=!S.navOpen; render(); break;
+   case 'goq': S.qi=i; S.view='q'; S.navOpen=false; render(); break;
+   case 'gorev': S.view='review'; S.navOpen=false; render(); break;
+   case 'back': if(S.view==='review'){S.view='q';S.qi=m.qs.length-1;} else S.qi--; S.elimMode=false; render(); break;
+   case 'next':
+     if(S.view==='review'){ if(confirm('Are you ready to move on? You will not be able to return to this module.')) finishModule(); }
+     else if(S.qi===m.qs.length-1){ S.view='review'; render(); }
+     else { S.qi++; S.elimMode=false; render(); }
+     break;
+  }
+});
+render();
+</script>
+</body>
+</html>
