@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Day</title>
+<!-- Unofficial offline test-day simulator for personal practice. Not affiliated with any testing organization. Makes no network requests. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;color:#1e1e1e;background:#fff;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;color:inherit}
+#app{height:100%}
+.serif,.psg,.stem,.ch .txt{font-family:"Noto Serif","Source Serif Pro",Georgia,"Times New Roman",serif}
+.ybtn{background:#fedb00;border:1.5px solid #fedb00;border-radius:999px;padding:9px 26px;font-weight:700;font-size:14px;color:#1e1e1e}
+.ybtn:hover{background:#f4d000}
+.obtn{background:#fff;border:1.5px solid #1e1e1e;border-radius:999px;padding:9px 24px;font-weight:700;font-size:14px}
+.ybtn:disabled,.obtn:disabled{background:#e9e9e9;border-color:#c9c9c9;color:#8a8a8a;cursor:default}
+.lnk{color:#324dc7;text-decoration:underline;font-size:13.5px;background:none;border:0;padding:0;cursor:pointer}
+.muted{color:#555}
+.c{text-align:center}
+/* sign in */
+.si{min-height:100%;background:#3a4dc7;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:12vh;overflow:hidden}
+.si .tyd{position:absolute;top:22px;right:24px;background:#c9cff3;border:1.5px solid #fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.si .lang{position:absolute;right:24px;bottom:44px;background:#1d2878;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.si .deco{position:absolute;left:0;right:0;bottom:0;height:190px;opacity:.16;color:#fff}
+.scard{background:#fff;border-radius:10px;padding:28px 28px 24px;width:460px;max-width:92vw;position:relative;z-index:2}
+.scard h2{margin:0 0 24px;text-align:center;font-size:24px}
+.wbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:11px;font-size:13.5px;font-weight:700;border:1.5px solid #1e1e1e;background:#fff}
+.wbtn.y{background:#fedb00}
+.wbtn:disabled{background:#ececec;border-color:#c9c9c9;color:#8a8a8a;cursor:default}
+.or{display:flex;align-items:center;gap:10px;color:#444;font-size:12px;margin:16px 0}
+.or:before,.or:after{content:"";flex:1;border-top:1px solid #ccc}
+.links{text-align:center;margin-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.back{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;font-weight:600;font-size:14px;margin-bottom:10px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.inp{position:relative}
+.inp input{width:100%;padding:11px 38px 11px 11px;border:1.5px solid #6b6b6b;border-radius:6px;font-size:14px;font-family:inherit}
+.inp input:focus{outline:none;border-color:#324dc7;box-shadow:0 0 0 1px #324dc7}
+.inp .ib{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:4px;display:flex;color:#444}
+/* home */
+.hm{min-height:100%}
+.hm-top{background:#e9edfa;padding:0 9%}
+.hm-bar{display:flex;justify-content:space-between;align-items:center;height:76px}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;background:none;border:0;padding:4px}
+.hm-top h1{margin:0;padding:14px 0 44px;font-size:44px;font-weight:300;color:#324dc7;line-height:1.2}
+.hm-sec{padding:34px 9% 60px}
+.hm-row{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.hm-row h2{margin:0;font-size:30px}
+.seg{display:inline-flex;border:1.5px solid #555;border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 14px;font-size:13px;display:flex;align-items:center;gap:4px}
+.seg button.on{background:#555;color:#fff}
+.hm-row .lnk{margin-left:auto;font-size:14px;font-weight:600}
+.tc{border-radius:10px;box-shadow:0 1px 9px rgba(0,0,0,.16);padding:22px 22px 18px;width:480px;max-width:100%;font-size:13.5px;line-height:1.55}
+.tc h3{margin:0 0 14px;font-size:18px}
+.tc .cols{display:flex;gap:18px}
+.tc .cols>div:first-child{flex:1}
+.tc .lk{display:flex;flex-direction:column;gap:8px}
+.tc .lk button{display:flex;align-items:center;gap:6px;color:#324dc7;text-decoration:underline;background:none;border:0;padding:0;font-size:13.5px;white-space:nowrap}
+.tc .bot{border-top:1px solid #ddd;margin-top:14px;padding-top:14px;display:flex;align-items:center;gap:12px}
+.tc .gr{display:flex;gap:8px;align-items:center;color:#18733a;font-weight:700;font-size:13px;flex:1}
+.pastrow{display:flex;align-items:center;gap:20px;border-radius:10px;box-shadow:0 1px 9px rgba(0,0,0,.16);padding:16px 20px;width:620px;max-width:100%;margin-bottom:14px;font-size:14px}
+.pastrow .d{flex:1}
+/* check-in */
+.ci{height:100%;display:flex;flex-direction:column}
+.topnav{display:flex;justify-content:space-between;align-items:center;padding:0 9%;height:60px;flex:none;background:#fff}
+.topnav button{background:none;border:0;display:flex;align-items:center;gap:7px;font-size:15px}
+.ci-main{flex:1;overflow:auto;padding:8px 9% 30px}
+.ci-main h1{text-align:center;font-size:32px;font-weight:400;margin:8px 0 34px}
+.panel{max-width:620px;margin:0 auto;box-shadow:0 1px 9px rgba(0,0,0,.14);border-radius:6px;padding:28px 36px;font-size:14.5px;line-height:1.6}
+.panel h3{margin:0 0 10px;font-size:18px}
+.two{display:flex;gap:40px}.two>div{flex:1}
+.yn{display:flex;margin:14px -36px -28px}
+.yn label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:18px;font-weight:600;cursor:pointer}
+.yn label.on{background:#e9edfa}
+.rad-l label{display:flex;align-items:center;gap:10px;margin:10px 0;cursor:pointer}
+.rad-l input,.yn input{width:17px;height:17px;accent-color:#324dc7}
+.ci-foot{border-top:1px solid #cfcfcf;height:80px;display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;padding:0 9%;flex:none}
+.ci-foot .mid{text-align:center;font-size:14.5px}
+.pbar{height:5px;background:#e3e6f3;border-radius:3px;margin-top:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#324dc7}
+.vid{width:640px;max-width:100%;aspect-ratio:16/9;margin:0 auto;background:#3a4dc7;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:2px;text-align:center;padding:30px}
+.vid .t{font-size:44px;font-weight:700}
+.vid .play{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.75);border:0;display:flex;align-items:center;justify-content:center}
+.vid .sl h4{font-size:28px;margin:0 0 12px}
+.vid .sl p{font-size:17px;margin:0;max-width:460px;line-height:1.5}
+.desk{display:flex;gap:46px;max-width:780px;margin:0 auto;font-size:14px;line-height:1.5}
+.desk>div{flex:1}
+.desk h4{margin:0 0 12px;font-size:14px}
+.desk .it{display:flex;gap:12px;margin-bottom:12px}
+.desk .it svg{flex:none;margin-top:2px}
+.sec-rules{max-width:640px;margin:0 auto;font-size:14.5px;line-height:1.6}
+.sec-rules ul{padding-left:20px}.sec-rules li{margin-bottom:8px}
+.pledge{display:flex;gap:30px;margin-top:22px}.pledge>div{flex:1}
+.pledge textarea{width:100%;height:120px;border:1.5px solid #8a8a8a;border-radius:4px;padding:10px;font-family:inherit;font-size:14px;line-height:1.5;resize:none}
+.pledge textarea:focus{outline:none;border-color:#324dc7}
+.dl{max-width:380px;margin:0 auto;box-shadow:0 1px 9px rgba(0,0,0,.14);border-radius:6px;padding:18px 22px;display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.5}
+.lockp{max-width:430px;margin:0 auto;box-shadow:0 1px 9px rgba(0,0,0,.12);border-radius:6px;padding:30px;text-align:center;font-size:14px;line-height:1.55}
+/* start code */
+.sc{height:100%;display:flex;flex-direction:column;background:#d3dfdd}
+.sc-main{flex:1;text-align:center;padding-top:30px;position:relative}
+.sc-main h1{font-weight:400;font-size:32px;margin:0 0 22px}
+.codes{display:flex;justify-content:center;gap:14px;margin:40px 0 32px}
+.codes input{width:54px;height:60px;font-size:28px;text-align:center;border:1.5px solid #666;border-radius:4px;background:#fff;font-family:inherit;caret-color:#324dc7}
+.codes input:focus{outline:none;border:2px solid #324dc7}
+.sc-help{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);background:#e3ecea;border-radius:6px;padding:12px 18px;display:flex;gap:12px;align-items:center;font-size:13px;text-align:left;white-space:nowrap}
+/* test */
+.tst{height:100%;display:flex;flex-direction:column;position:relative;background:#fff;overflow:hidden}
+.th{height:80px;background:#eff2fb;display:grid;grid-template-columns:1fr auto 1fr;padding:12px 26px 0;flex:none;position:relative}
+.th .tt{font-size:17px;font-weight:700}
+.th .dir{margin-top:8px;background:none;border:0;padding:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px}
+.clock{text-align:center;min-width:120px}
+.clock .t{font-size:21px;font-weight:700;height:28px;line-height:28px;display:flex;justify-content:center;align-items:center}
+.clock .t.warn{color:#c0392b}
+.clock button{margin-top:4px;border:1.3px solid #1e1e1e;border-radius:999px;background:#fff;font-size:11px;font-weight:700;padding:2px 13px}
+.tools{display:flex;justify-content:flex-end;gap:24px}
+.tools button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:0}
+.tools button.on{color:#324dc7}
+.dash{height:4px;flex:none;background:repeating-linear-gradient(90deg,#1e1e1e 0 28px,transparent 28px 34px,#f2c94c 34px 62px,transparent 62px 68px,#8bd3ea 68px 96px,transparent 96px 102px,#e48b58 102px 130px,transparent 130px 136px,#1e1e1e 136px 164px,transparent 164px 170px,#a3a9c2 170px 198px,transparent 198px 204px)}
+.tb{flex:1;min-height:0;position:relative;display:flex}
+.split{display:grid;grid-template-columns:1fr 4px 1fr;flex:1;min-height:0}
+.pl{overflow:auto;padding:44px 8% 40px 11%}
+.pr{overflow:auto;padding:40px 10% 40px 6%}
+.vdiv{background:#1e1e1e;position:relative}
+.vdiv .hd{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:14px;height:28px;background:#1e1e1e;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.single{flex:1;overflow:auto;padding:40px 20px}
+.single .col{max-width:720px;margin:0 auto}
+.psg{font-size:16px;line-height:1.7}
+.psg p{margin:0 0 12px}
+.psg table,.stem table{border-collapse:collapse;margin:14px 0;font-size:14.5px;font-family:Roboto,Arial,sans-serif}
+.psg th,.psg td,.stem th,.stem td{border:1px solid #555;padding:6px 10px;text-align:center}
+.psg caption,.stem caption{font-weight:700;margin-bottom:6px}
+.psg ul{padding-left:22px}.psg li{margin:6px 0}
+.psg mark{background:#ffe97a;cursor:pointer}
+.qh{display:flex;align-items:stretch;background:#f0f0f0;height:32px;position:relative;margin-bottom:4px}
+.qh:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:repeating-linear-gradient(90deg,#1e1e1e 0 10px,transparent 10px 14px)}
+.qh .n{background:#1e1e1e;color:#fff;min-width:34px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.qh .mk{background:none;border:0;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px}
+.qh .mk.on{font-weight:700}
+.qh .sp{flex:1}
+.qh .abc{margin:4px 6px;border:1.3px solid #1e1e1e;border-radius:4px;background:#fff;font-size:11px;font-weight:700;padding:0 5px;text-decoration:line-through}
+.qh .abc.on{background:#324dc7;color:#fff;border-color:#324dc7}
+.stem{font-size:16px;line-height:1.65;margin:22px 0 16px}
+.stem p{margin:0 0 10px}
+.stem svg{display:block;margin:10px auto;max-width:100%}
+.ch{display:flex;align-items:center;gap:10px;margin:12px 0}
+.ch .box{flex:1;display:flex;align-items:center;gap:14px;border:1.5px solid #1e1e1e;border-radius:8px;padding:10px 14px;min-height:48px;font-size:16px;background:#fff;text-align:left;line-height:1.45}
+.ch .box:hover{background:#f6f8ff}
+.ch .lt{flex:none;width:27px;height:27px;border:1.5px solid #1e1e1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Roboto,Arial,sans-serif;font-weight:700;font-size:13px}
+.ch.sel .box{border:3px solid #324dc7;padding:8.5px 12.5px}
+.ch.sel .lt{background:#324dc7;border-color:#324dc7;color:#fff}
+.ch.el .box{color:#888;border-color:#aaa}
+.ch.el .txt,.ch.el .lt{text-decoration:line-through}
+.ch.el .lt{border-color:#aaa}
+.ch .xb{flex:none;width:26px;height:26px;border:1.3px solid #1e1e1e;border-radius:50%;background:#fff;font-size:12px;font-weight:700;padding:0;text-decoration:line-through}
+.ch .undo{flex:none;width:44px;background:none;border:0;text-decoration:underline;font-size:13px;font-weight:700;padding:0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.9em;line-height:1.25}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.rad{border-top:1px solid currentColor;padding-top:1px}
+.sprd{font-size:15px;line-height:1.6}
+.sprd h3{font-size:17px;margin:0 0 10px}
+.sprd ul{padding-left:20px}.sprd li{margin-bottom:8px}
+.sprd table{border-collapse:collapse;width:100%;margin-top:14px;font-size:14px}
+.sprd th,.sprd td{border:1px solid #888;padding:8px;text-align:center;vertical-align:middle}
+.sprd th{background:#f3f3f3}
+.spr input{display:block;width:190px;height:54px;border:1.5px solid #1e1e1e;border-bottom-width:4px;border-radius:8px;font-size:20px;padding:0 14px;font-family:inherit;margin:18px 0 10px}
+.spr input:focus{outline:none;border-color:#324dc7}
+.spr .pv{font-size:15px;display:flex;align-items:center;gap:8px;min-height:36px}
+.tf{height:66px;background:#eff2fb;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 26px;flex:none;position:relative}
+.tf .nm{font-weight:700;font-size:16px}
+.qbtn{background:#1e1e1e;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.navs{display:flex;justify-content:flex-end;gap:10px}
+.bb{background:#324dc7;color:#fff;border:0;border-radius:999px;padding:10px 26px;font-weight:700;font-size:15px}
+.bb:hover{background:#2a41b4}
+.qpop{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);width:620px;max-width:96vw;background:#fff;border-radius:10px;box-shadow:0 4px 26px rgba(0,0,0,.32);padding:20px 24px 24px;z-index:30;text-align:center}
+.qpop:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+.qpop h4{margin:0 0 14px;font-size:16px}
+.qpop .x{position:absolute;top:12px;right:14px;background:none;border:0;padding:4px;display:flex}
+.lgd{display:flex;justify-content:center;gap:28px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:10px 0;font-size:13px;margin-bottom:22px}
+.lgd span{display:flex;align-items:center;gap:6px}
+.dsq{display:inline-block;width:14px;height:14px;border:1.3px dashed #1e1e1e}
+.grid{display:flex;flex-wrap:wrap;gap:18px 12px;padding:4px 6px 18px}
+.grid button{width:40px;height:40px;border:1.3px dashed #1e1e1e;background:#fff;color:#324dc7;font-weight:700;font-size:16px;border-radius:2px;position:relative;padding:0}
+.grid button.an{border:1.3px solid #324dc7;background:#324dc7;color:#fff}
+.grid button .pn{position:absolute;top:-17px;left:50%;transform:translateX(-50%);color:#1e1e1e;display:flex}
+.grid button .fl{position:absolute;top:-8px;right:-8px;display:flex}
+.rv{flex:1;overflow:auto;padding:36px 20px;text-align:center}
+.rv h1{font-weight:400;font-size:32px;margin:0 0 14px}
+.rv p{font-size:15px;margin:4px 0}
+.rvc{max-width:720px;margin:26px auto 0;box-shadow:0 1px 10px rgba(0,0,0,.16);border-radius:8px;padding:22px 26px 10px;text-align:left}
+.rvc .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:22px;font-weight:700;font-size:17px;gap:10px}
+.rvc .hd .lgd{border:0;margin:0;padding:0;font-weight:400}
+.dimmer{position:absolute;left:0;right:0;top:80px;bottom:0;background:rgba(0,0,0,.42);z-index:15}
+.dirp{position:absolute;top:86px;left:16px;right:16px;max-height:calc(100% - 110px);overflow:auto;background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.3);padding:28px 36px 22px;z-index:16;font-size:15px;line-height:1.65}
+.dirp .cl{text-align:right;margin-top:16px}
+.menu{position:absolute;top:74px;right:18px;background:#fff;border-radius:8px;box-shadow:0 4px 22px rgba(0,0,0,.28);z-index:25;padding:6px 0;min-width:230px}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;padding:12px 18px;font-size:14px;text-align:left}
+.menu button:hover{background:#eff2fb}
+.lr{position:fixed;left:0;right:0;background:rgba(0,0,0,.55);z-index:20;pointer-events:none}
+.calc{position:absolute;top:96px;left:40px;width:300px;background:#fff;border-radius:10px;box-shadow:0 6px 28px rgba(0,0,0,.36);z-index:28;overflow:hidden}
+.calc .chd{background:#1e1e1e;color:#fff;padding:9px 12px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:move;user-select:none}
+.calc .chd button{background:none;border:0;color:#fff;display:flex;padding:2px}
+.calc input{width:calc(100% - 16px);margin:8px;font-size:22px;text-align:right;padding:8px;border:1px solid #aaa;border-radius:4px;font-family:inherit}
+.calc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:0 8px 8px}
+.calc .keys button{height:40px;border:1px solid #c8c8c8;background:#f5f5f7;border-radius:5px;font-size:15px}
+.calc .keys button.eq{background:#324dc7;color:#fff;border-color:#324dc7}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:center;justify-content:center}
+.mdl{background:#fff;border-radius:10px;max-width:94vw;max-height:90vh;overflow:auto;padding:26px 30px;box-shadow:0 8px 30px rgba(0,0,0,.3);width:560px;font-size:14.5px;line-height:1.6}
+.mdl.wide{width:760px}
+.mdl h3{margin:0 0 14px;font-size:21px}
+.mdl .act{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.pf .full{grid-column:1/-1}
+.pf label{display:block;font-weight:700;font-size:13.5px;margin-bottom:5px}
+.pf input,.pf textarea{width:100%;padding:9px 10px;border:1.3px solid #888;border-radius:5px;font-family:inherit;font-size:14px}
+.pf textarea{height:64px;resize:vertical}
+.pf input:focus,.pf textarea:focus{outline:none;border-color:#324dc7;box-shadow:0 0 0 1px #324dc7}
+.refg{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ccc;border-left:1px solid #ccc;margin:6px 0 14px}
+.refg div{border-right:1px solid #ccc;border-bottom:1px solid #ccc;padding:10px;text-align:center;font-family:"Noto Serif",Georgia,serif;font-size:14px}
+.refg svg{display:block;margin:0 auto 6px}
+/* break */
+.brk{height:100%;background:#1b1f45;color:#fff;display:flex;flex-direction:column}
+.brk .in{flex:1;display:flex;align-items:center;justify-content:center}
+.brk .lft{width:360px;display:flex;flex-direction:column;align-items:center;padding-right:56px;border-right:1px solid rgba(255,255,255,.45);align-self:stretch;justify-content:center;margin:12vh 0}
+.brk .lbl{font-size:17px;font-weight:600;margin-bottom:12px}
+.brk .tbox{border:2px solid #fff;border-radius:12px;padding:12px 36px;font-size:68px;font-weight:700;user-select:none;min-width:250px;text-align:center}
+.brk .rgt{width:500px;padding-left:56px;font-size:15.5px;line-height:1.65}
+.brk .rgt h2{font-size:27px;margin:0 0 16px;line-height:1.3}
+.brk .rgt ol{padding-left:20px}.brk .rgt li{margin-bottom:6px}
+.brk .nm{padding:0 0 26px 40px;font-weight:700;font-size:16px}
+/* loading / done */
+.ld{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-size:16px}
+.spin{width:46px;height:46px;border:4px solid #d9ddef;border-top-color:#324dc7;border-radius:50%;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dn{height:100%;display:flex;flex-direction:column}
+.dn .bd{flex:1;background:#1f2463;position:relative;display:flex;flex-direction:column;align-items:center;color:#fff;overflow:hidden}
+.dn h1{margin:64px 0 10px;font-size:30px;position:relative;z-index:2}
+.dn .sub{font-weight:700;font-size:15px;position:relative;z-index:2}
+.dn .crd{background:#fff;color:#1e1e1e;border-radius:4px;display:flex;align-items:center;gap:40px;padding:34px 48px;margin:32px 0 28px;font-size:14px;line-height:1.55;position:relative;z-index:2}
+.dn .ybtn{position:relative;z-index:2}
+canvas#cf{position:absolute;inset:0}
+/* results */
+.res{max-width:900px;margin:0 auto;padding:10px 20px 60px}
+.res h1{font-weight:400;font-size:30px}
+.res table{border-collapse:collapse;width:100%;margin:10px 0 30px;font-size:14px}
+.res th,.res td{border-bottom:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.res .ok{color:#18733a;font-weight:700}.res .no{color:#c0392b;font-weight:700}
+.res .why{color:#555;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/*DATA*/
+</script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const LET = 'ABCD';
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k,d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v==null ? d : v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const fmtT = ms => { const s = Math.max(0, Math.ceil(ms/1000)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+
+/* ---------- icons (inline SVG only) ---------- */
+const sv = (w, body, extra) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${extra||''}>${body}</svg>`;
+const I = {
+  star: w => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="currentColor"><path d="M12 1.5l2.3 7.2 7.2 2.3-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3z"/></svg>`,
+  help: sv(19,'<circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17" r=".5" fill="currentColor"/>'),
+  home: sv(19,'<path d="M3.5 11.5 12 4.5l8.5 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5.5h4V20"/>'),
+  user: `<svg viewBox="0 0 28 28" width="30" height="30"><circle cx="14" cy="14" r="14" fill="#1e1e1e"/><circle cx="14" cy="11" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M6.8 22.2c1.6-3.4 4.2-5 7.2-5s5.6 1.6 7.2 5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>`,
+  okc: `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#18733a" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="m7.6 12.4 3 3 5.8-6.2"/></svg>`,
+  check: sv(13,'<path d="m4.5 12.5 4.5 4.5L19.5 7"/>','stroke-width="2.6"'),
+  ticket: sv(15,'<path d="M12 3 21 12 12 21 3 12z"/><path d="M9.5 12h5"/>'),
+  clock: sv(15,'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  chevD: sv(15,'<path d="m6 9 6 6 6-6"/>','stroke-width="2.2"'),
+  chevU: sv(15,'<path d="m6 15 6-6 6 6"/>','stroke-width="2.2"'),
+  chevL: sv(16,'<path d="m15 6-6 6 6 6"/>','stroke-width="2.2"'),
+  pencil: sv(21,'<path d="M4 20l1.2-4.2L16 5l3 3L8.2 18.8z"/><path d="M13.8 7.2l3 3"/>'),
+  note: sv(21,'<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/>'),
+  dots: `<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>`,
+  bm: sv(16,'<path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z"/>','stroke-width="1.8"'),
+  bmOn: `<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z" fill="#c0392b" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>`,
+  x: sv(20,'<path d="M6 6l12 12M18 6 6 18"/>','stroke-width="2"'),
+  xc: sv(17,'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'),
+  eye: sv(19,'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  calc: sv(21,'<rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="3.5" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01" stroke-width="2.6"/>'),
+  ref: sv(21,'<path d="M4 4v16h16z"/><path d="M8 12v4h4z"/><path d="M4 8h2M4 12h2M4 16h2"/>'),
+  laptop: sv(16,'<rect x="4" y="5" width="16" height="11" rx="1.2"/><path d="M2 19h20"/>'),
+  cloud: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 9.6a3.9 3.9 0 0 1-.6 7.9" stroke="#555"/><path d="M12 11v9.5M9 17.5l3 3 3-3" stroke="#1a7fb5" stroke-width="1.9"/></svg>`,
+  clip: sv(28,'<rect x="5" y="4.5" width="14" height="17" rx="1.5"/><rect x="9" y="3" width="6" height="3" rx="1"/><path d="M8.5 11h7M8.5 14h7M8.5 17h4.5"/>','stroke-width="1.5"'),
+  globe: sv(18,'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/>'),
+  kb: sv(19,'<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/>','stroke-width="1.7"'),
+  play: `<svg viewBox="0 0 24 24" width="38" height="38"><path d="M8 5v14l11-7z" fill="#1e1e1e"/></svg>`,
+  mute: sv(18,'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5"/>'),
+  handle: `<svg viewBox="0 0 14 28" width="10" height="20"><path d="M4 9 1.5 14 4 19M10 9l2.5 5-2.5 5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`,
+  ruler: sv(18,'<rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>'),
+  coffee: sv(18,'<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3.5v2M12 3.5v2"/>'),
+  exit: sv(18,'<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>'),
+  okBig: `<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#18733a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="m7.4 12.4 3.1 3.1 6.1-6.4"/></svg>`,
+  deskOn: `<svg viewBox="0 0 22 22" width="20" height="20" fill="none" stroke="#555" stroke-width="1.4"><rect x="3" y="4" width="16" height="13" rx="2" fill="#f2f2f2"/><path d="M7 9h8M7 12.5h5"/></svg>`,
+  deskNo: `<svg viewBox="0 0 22 22" width="20" height="20" fill="none" stroke="#c0392b" stroke-width="1.5"><circle cx="11" cy="11" r="8.5"/><path d="M5 5l12 12"/></svg>`
+};
+const LAPTOP_LOCK = `<svg viewBox="0 0 170 140" width="170" height="140"><circle cx="85" cy="68" r="62" fill="#f0f1f5"/><rect x="36" y="34" width="98" height="64" rx="4" fill="#fff" stroke="#4d4d4d" stroke-width="3"/><rect x="44" y="42" width="82" height="48" fill="#e4e5ea"/><path d="M52 52h26M52 60h26M52 68h26M52 76h18M92 52h26M92 60h26M92 68h26M92 76h18" stroke="#b5b7c2" stroke-width="2"/><path d="M24 102h122l-7 9H31z" fill="#d9dae0" stroke="#4d4d4d" stroke-width="3" stroke-linejoin="round"/><circle cx="128" cy="34" r="19" fill="#f4b25e" stroke="#4d4d4d" stroke-width="2.5"/><path d="M122.5 32v-4.5a5.5 5.5 0 0 1 11 0V32" fill="none" stroke="#4d4d4d" stroke-width="2.3"/><rect x="119" y="31" width="18" height="13" rx="2" fill="#fff" stroke="#4d4d4d" stroke-width="2.3"/><circle cx="128" cy="37.5" r="1.6" fill="#4d4d4d"/></svg>`;
+const LAPTOP_SMILE = `<svg viewBox="0 0 170 140" width="160" height="132"><circle cx="85" cy="66" r="62" fill="#eef0f6"/><rect x="34" y="30" width="102" height="70" rx="5" fill="#fff" stroke="#4d4d4d" stroke-width="3"/><rect x="42" y="38" width="86" height="54" fill="#f7f7fa"/><circle cx="85" cy="65" r="18" fill="#bfe3f5" stroke="#4d4d4d" stroke-width="2.5"/><path d="M78 61.5q2-3 4 0M88 61.5q2-3 4 0" fill="none" stroke="#4d4d4d" stroke-width="2.2" stroke-linecap="round"/><path d="M77.5 68.5q7.5 8 15 0z" fill="#fff" stroke="#4d4d4d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 104h130l-8 10H28z" fill="#d9dae0" stroke="#4d4d4d" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+/* ---------- data ---------- */
+const RW1 = window.RW_M1 || [], RW2 = window.RW_M2 || [], M1 = window.MATH_M1 || [], M2 = window.MATH_M2 || [];
+const pledgeText = 'I am the person who is supposed to take this exam. I agree to follow the rules above and understand what will happen if I break them.';
+
+function nextSaturday(){ const d = new Date(); d.setDate(d.getDate() + (((6 - d.getDay()) + 7) % 7 || 7)); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const DEF = { name:'', email:'', center:'', address:'', date:nextSaturday(), arrival:'07:45', doors:'08:00', dob:'', reg:'', school:'', acc:'' };
+let P = Object.assign({}, DEF, store.get('tdp_profile', {}));
+const saveP = () => store.set('tdp_profile', P);
+const nm = () => P.name || 'Student';
+function fmtDate(iso){ if(!iso) return ''; const a = iso.split('-').map(Number); if(a.length<3||!a[0]) return esc(iso); return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); }
+function fmtClock(hm){ if(!hm) return ''; let [h,m] = hm.split(':').map(Number); if(isNaN(h)) return esc(hm); const ap = h>=12 ? 'p.m.' : 'a.m.'; h = h%12 || 12; return h+':'+String(m||0).padStart(2,'0')+' '+ap; }
+const accText = () => P.acc && P.acc.trim() ? esc(P.acc) : 'You have no approved accommodations for this test.';
+
+/* ---------- state ---------- */
+const S = { screen:'signin', signMode:'choose', showPw:false, homeTab:'active', step:1, infoOk:true, device:0, vidOn:false, vidI:0,
+  mods:null, mi:0, qi:0, view:'q', endAt:0, tmr:null, lt:null, dlt:null, vt:null, hide:false, warned:false, elim:false, pop:null,
+  modal:null, calc:false, lr:false, lrY:300, tri:{n:0,t:0}, breakEnd:0, breakDone:false, ldMsg:'', resIdx:0, firstLogin:false };
+const stopT = () => { clearInterval(S.tmr); S.tmr = null; clearTimeout(S.lt); clearTimeout(S.dlt); clearInterval(S.vt); };
+function go(s){ S.screen = s; render(); }
+
+function render(){
+  const f = SCREENS[S.screen];
+  app.innerHTML = f() + modalHTML();
+  if(S.screen === 'startcode') bindCode();
+  if(S.screen === 'done') confetti();
+  const af = app.querySelector('[data-autofocus]'); if(af) af.focus();
+}
+
+/* ---------- sign in ---------- */
+function signin(){
+  const deco = `<svg class="deco" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="3"><rect x="160" y="40" width="210" height="140" rx="8"/><path d="M140 180h250"/><rect x="420" y="70" width="140" height="80" rx="6"/><circle cx="640" cy="150" r="26"/><path d="M640 132v18l12 8"/><rect x="720" y="100" width="60" height="80" rx="4"/><path d="M820 100c40-20 80-20 110 0v80c-30-20-70-20-110 0zM930 100c30-20 70-20 110 0v80c-40-20-80-20-110 0z"/></svg>`;
+  let card;
+  if(S.signMode === 'choose'){
+    card = `<h2>Sign In</h2>
+      <button class="wbtn y" data-a="signmode" data-v="ticket">${I.ticket} Use a sign-in ticket from your school</button>
+      <div class="or">OR</div>
+      <button class="wbtn" data-a="signmode" data-v="student">Sign in with a student account</button>
+      <div class="links"><button class="lnk">I'm an educator</button><button class="lnk">Need help signing in?</button></div>`;
+  } else {
+    const t = S.signMode === 'ticket';
+    card = `<button class="back" data-a="signmode" data-v="choose">${I.chevL} Back</button>
+      <h2>${t ? 'Sign In with Your Ticket' : 'Sign In with a Student Account'}</h2>
+      <div class="fld"><label>${t ? 'Username' : 'Email Address'}</label><div class="inp"><input id="em" data-autofocus autocomplete="off" value="${esc(P.email)}"><button class="ib" data-a="clearem" tabindex="-1" aria-label="Clear">${I.xc}</button></div></div>
+      <div class="fld"><label>Password</label><div class="inp"><input id="pw" type="${S.showPw?'text':'password'}"><button class="ib" data-a="showpw" tabindex="-1" aria-label="Show password">${I.eye}</button></div>
+      <div style="margin-top:6px"><button class="lnk">Forgot password?</button></div></div>
+      <button class="wbtn y" id="sub" data-a="login" disabled style="margin-top:26px">Submit</button>
+      <div class="links"><button class="lnk">Need help signing in?</button></div>`;
+  }
+  return `<div class="si"><button class="tyd" data-a="modal" data-v="device">${I.laptop} Test Your Device</button>
+    <div style="color:#fff;margin-bottom:26px">${I.star(40)}</div>
+    <div class="scard">${card}</div>${deco}
+    <button class="lang">${I.globe} English ${I.chevD}</button></div>`;
+}
+
+/* ---------- home ---------- */
+function home(){
+  const hist = store.get('tdp_hist', []);
+  let body;
+  if(S.homeTab === 'active'){
+    body = `<div class="tc"><h3>SAT</h3><div class="cols"><div>
+      <b>Date:</b> ${fmtDate(P.date)}<br><b>Arrival Time:</b> ${fmtClock(P.arrival)}<br><b>Doors Close:</b> ${fmtClock(P.doors)}<br>
+      <div style="margin-top:12px"><b>${esc(P.center) || 'Test Center'}</b><br>${esc(P.address).replace(/\n/g,'<br>') || '&nbsp;'}</div>
+      <div style="margin-top:12px"><b>Testing Accommodations:</b><br>${accText()}</div></div>
+      <div class="lk"><button data-a="modal" data-v="ticket">${I.ticket} Admission Ticket</button><button data-a="modal" data-v="overview">${I.clock} Exam Overview</button><button data-a="modal" data-v="checklist">${I.check} Test Day Checklist</button></div></div>
+      <div class="bot"><div class="gr">${I.okc}<span>On test day, don't wait for your proctor. Check in right away.</span></div><button class="ybtn" data-a="checkin">Check In Now</button></div></div>`;
+  } else {
+    body = hist.length ? hist.map((h,i) => `<div class="pastrow"><div class="d"><b>SAT</b><br>${esc(h.date)}</div><div>Reading and Writing: <b>${h.rw}/${h.rwn}</b><br>Math: <b>${h.m}/${h.mn}</b></div><button class="obtn" data-a="results" data-i="${i}">View Answers</button></div>`).reverse().join('')
+      : `<p class="muted">You don't have any past tests yet.</p>`;
+  }
+  return `<div class="hm"><div class="hm-top"><div class="hm-bar"><div style="color:#324dc7">${I.star(26)}</div><button class="who" data-a="modal" data-v="profile">${esc(nm())} ${I.user}</button></div>
+    <h1>Welcome to your test day!</h1></div>
+    <div class="hm-sec"><div class="hm-row"><h2>Your Tests</h2><div class="seg"><button class="${S.homeTab==='active'?'on':''}" data-a="tab" data-v="active">${S.homeTab==='active'?I.check:''} Active</button><button class="${S.homeTab==='past'?'on':''}" data-a="tab" data-v="past">${S.homeTab==='past'?I.check:''} Past</button></div>
+    <button class="lnk" data-a="modal" data-v="notlisted">Don't see your test here?</button></div>${body}</div></div>`;
+}
+
+/* ---------- check-in (9 steps, step 9 = start code) ---------- */
+const STEPS = {
+  1: () => ['Confirm Your Personal Information', `<div class="panel" style="padding-bottom:28px"><div class="two"><div><h3>First and Last Name</h3>${esc(nm())}</div><div><h3>Accommodations</h3><ul style="margin:0;padding-left:18px"><li>${P.acc && P.acc.trim() ? esc(P.acc) : "You don't have any approved digital testing accommodations."}</li></ul></div></div>
+     <p class="c muted" style="font-size:13px;margin-top:26px">You may have approved accommodations that don't apply to digital testing.<br>Learn more about <button class="lnk" style="font-size:13px">accommodations</button>.</p>
+     <h3 class="c" style="margin-top:16px">Is this information correct?</h3>
+     <div class="yn"><label class="${S.infoOk?'on':''}"><input type="radio" name="yn" data-a="yn" value="1" ${S.infoOk?'checked':''}>Yes</label><label class="${!S.infoOk?'on':''}"><input type="radio" name="yn" data-a="yn" value="0" ${!S.infoOk?'checked':''}>No</label></div></div>
+     ${!S.infoOk ? '<p class="c" style="margin-top:22px">Raise your hand and let your proctor know.<br><button class="lnk" data-a="modal" data-v="profile">Edit your information</button></p>' : ''}`, !S.infoOk],
+  2: () => ['Confirm Device Information', `<div class="panel"><h3>Who owns this device?</h3><div class="rad-l">
+     ${["I own this device (or I borrowed it from someone I know).","I borrowed this device from the testing organization.","My school or test center owns this device."].map((t,i)=>`<label><input type="radio" name="dev" data-a="dev" value="${i}" ${S.device===i?'checked':''}>${t}</label>`).join('')}</div>
+     <hr style="border:0;border-top:1px solid #ccc;margin:20px 0"><div class="muted" style="font-size:13px">This information helps us resolve issues faster if you have a problem with your device.</div></div>`],
+  3: () => ['Test Overview', `<div class="panel" style="max-width:660px">${OVERVIEW}</div>`],
+  4: () => ['Testing Tools', `<div class="vid" data-a="vid">${S.vidOn ? vidSlide() : `${I.star(34)}<div class="t">Testing Tools</div><button class="play" data-a="vid" aria-label="Play">${I.play}</button><div style="display:flex;gap:8px;align-items:center;font-size:15px">${I.mute} This video is silent</div>`}</div>`],
+  5: () => ['Get Your Desk Ready', `<div class="desk"><div><h4>Put these items on your desk:</h4>${[
+       ['Your testing device',''],['Your personal calculator',' if you brought one. There\'s also a calculator built into the app.'],['An external mouse or keyboard.',' You can use an external keyboard with a tablet &ndash; not with a laptop.'],['A pencil or pen',''],['The scratch paper',' your proctor provided you. Write your full name at the top of each sheet.'],['Your photo ID','']
+     ].map(x=>`<div class="it">${I.deskOn}<div><b>${x[0]}</b>${x[1]}</div></div>`).join('')}</div>
+     <div><h4>Put these items under your desk:</h4>${[['Power cord/portable charger.',' But if you need to plug in during testing, you may.'],['Food and drink.',' You can eat and drink during the break but not in the test room (unless you have an approved accommodation).']].map(x=>`<div class="it">${I.deskNo}<div><b>${x[0]}</b>${x[1]}</div></div>`).join('')}
+     <h4 style="margin-top:18px">Your proctor will collect these items:</h4>${[['A smartphone, smartwatch, smart glasses,',' or any other connected device including cameras, recording devices, or timers.'],['Notes, books, or any other reference materials',''],['Headphones or earbuds',' unless you have an approved accommodation.']].map(x=>`<div class="it">${I.deskNo}<div><b>${x[0]}</b>${x[1]}</div></div>`).join('')}</div></div>`],
+  6: () => ['Digital Test Security', `<div class="sec-rules"><b>You're bound by the following rules for today's exam:</b><ul>
+     <li>You may not give or receive help during the exam. You may not share or post anything related to this exam.</li>
+     <li>Your answers must be entirely your own. Your responses will be reviewed.</li>
+     <li>If you attempt to cheat, your score will be canceled, college admissions offices may be notified, and you will be disqualified from taking future exams.</li></ul>
+     <div class="pledge"><div><b>Test Security Pledge</b><p>${pledgeText}</p></div><div><b>Retype the Test Security Pledge:</b><textarea id="pledge" data-autofocus spellcheck="false">${esc(S.pledge||'')}</textarea></div></div></div>`, !pledgeOk()],
+  7: () => ['Exam Download', `<div class="dl">${I.cloud}<div>We're loading the exam onto your device. Do not refresh this page or quit the app.</div></div>`, true],
+  8: () => ["We're About to Lock Your Device", `<div class="lockp">${LAPTOP_LOCK}<p><b>If you have any other apps or software running,<br>please exit out of them now.</b></p><p>If you attempt to use other programs or apps<br>during the exam, your scores will be canceled.</p><p>Click <b>Next</b> now to complete check-in.</p></div>`]
+};
+const OVERVIEW = `<p style="margin-top:0">The digital SAT contains a Reading and Writing section and a Math section.</p>
+  <b>Section 1: Reading and Writing (54 Questions)</b><p>Two modules make up the Reading and Writing section. Each module has 27 questions and is 32 minutes long.</p>
+  <b>Section 2: Math (44 Questions)</b><p>Two modules make up the Math section. Each module has 22 questions and is 35 minutes long.</p>
+  <b>Modules</b><p>Within each section, the two modules are timed independently. If time allows, you may review your answers inside a module. When the timer reaches zero, you'll move on automatically. Once you leave a module you can't return to it.</p>
+  <b>Break</b><p>You'll have a 10-minute break between the Reading and Writing section and the Math section.</p>
+  <b>Directions</b><p style="margin-bottom:0">Directions for answering questions appear at the start of each section. You can find them at the top-left of every question screen.</p>`;
+const pledgeOk = () => (S.pledge||'').toLowerCase().replace(/[^a-z]/g,'') === pledgeText.toLowerCase().replace(/[^a-z]/g,'');
+const SLIDES = [
+  ['Timer','The timer at the top of the screen counts down the time left in each module. You can hide it. When 5 minutes remain, it will reappear.'],
+  ['Mark for Review','Flag any question you want to come back to. Flagged questions are marked in the question menu and on the review page.'],
+  ['Answer Choice Eliminator','Turn on the ABC tool to cross out answer choices you think are wrong.'],
+  ['Highlights & Notes','In Reading and Writing, select text in a passage and click Highlights & Notes to highlight it.'],
+  ['Question Menu','Click the question number at the bottom of the screen to jump to any question in the module.'],
+  ['Calculator & Reference Sheet','In the Math section, open the calculator and the reference sheet from the top of the screen.']
+];
+const vidSlide = () => { const s = SLIDES[S.vidI % SLIDES.length]; return `<div class="sl"><h4>${s[0]}</h4><p>${s[1]}</p></div><div style="font-size:13px;opacity:.8">${(S.vidI % SLIDES.length)+1} / ${SLIDES.length}</div>`; };
+
+function ci(){
+  const [title, body, dis] = STEPS[S.step]();
+  return `<div class="ci"><div class="topnav"><button data-a="modal" data-v="help">${I.help} Help</button><button data-a="home">Return to Home ${I.home}</button></div>
+    <div class="ci-main"><h1>${title}</h1>${body}</div>
+    <div class="ci-foot"><div><button class="obtn" data-a="ci-back">Back</button></div>
+      <div class="mid">Step ${S.step} of 9<div class="pbar"><i style="width:${S.step/9*100}%"></i></div></div>
+      <div style="text-align:right"><button class="ybtn" id="cinext" data-a="ci-next" ${dis?'disabled':''}>Next</button></div></div></div>`;
+}
+function setStep(n){
+  clearTimeout(S.dlt); clearInterval(S.vt); S.vidOn = false;
+  if(n < 1){ go('home'); return; }
+  if(n > 8){ go('startcode'); return; }
+  S.step = n; S.screen = 'ci'; render();
+  if(n === 7) S.dlt = setTimeout(() => { if(S.screen==='ci' && S.step===7) setStep(8); }, 3600);
+}
+
+/* ---------- start code ---------- */
+function startcode(){
+  return `<div class="sc"><div class="topnav"><button data-a="modal" data-v="help">${I.help} Help</button><button data-a="home">Return to Home ${I.home}</button></div>
+  <div class="sc-main"><h1>Start Code</h1><div style="font-size:14.5px;line-height:1.9">Enter your start code now to begin testing. Good luck!<br>The start code contains <b>numbers only</b></div>
+  <div class="codes">${[0,1,2,3,4,5].map(i=>`<input maxlength="1" inputmode="numeric" autocomplete="off" data-i="${i}" ${i===0?'data-autofocus':''}>`).join('')}</div>
+  <button class="obtn" id="startbtn" data-a="starttest" disabled>Start Test</button>
+  <div class="sc-help">${I.clip}<span>You can <button class="lnk" style="font-size:13px" data-a="modal" data-v="instr">review the instructions</button><br>that the proctor reads aloud.</span></div></div></div>`;
+}
+function bindCode(){
+  const ins = [...document.querySelectorAll('.codes input')];
+  const upd = () => { $('#startbtn').disabled = !ins.every(i => i.value); };
+  ins.forEach((el, i) => {
+    el.addEventListener('input', () => { el.value = el.value.replace(/\D/g,'').slice(-1); if(el.value && i < 5) ins[i+1].focus(); upd(); });
+    el.addEventListener('keydown', e => {
+      if(e.key === 'Backspace' && !el.value && i > 0){ e.preventDefault(); ins[i-1].focus(); ins[i-1].value = ''; upd(); }
+      else if(e.key === 'ArrowLeft' && i > 0) ins[i-1].focus();
+      else if(e.key === 'ArrowRight' && i < 5) ins[i+1].focus();
+      else if(e.key === 'Enter' && !$('#startbtn').disabled) startTest();
+    });
+    el.addEventListener('paste', e => { e.preventDefault(); const t = (e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); t.split('').forEach((c,k) => ins[k].value = c); ins[Math.min(t.length,5)].focus(); upd(); });
+  });
+}
+
+/* ---------- test engine ---------- */
+function startTest(){
+  try{ const de = document.documentElement; if(de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(()=>{}); }catch(e){}
+  const mk = (sec, mod, name, qs, min) => ({ type:'mod', sec, mod, name, qs, ms:min*60000, ans:[], marks:[], elim:[], hl:[] });
+  S.mods = [ mk(1,1,'Reading and Writing',RW1,32), mk(1,2,'Reading and Writing',RW2,32), { type:'break', ms:10*60000 }, mk(2,1,'Math',M1,35), mk(2,2,'Math',M2,35) ];
+  beginModule(0);
+}
+function beginModule(i){
+  stopT(); S.mi = i; const m = S.mods[i];
+  Object.assign(S, { qi:0, view:'q', elim:false, pop:'dir', calc:false, lr:false, hide:false, warned:false, modal:null, tri:{n:0,t:0} });
+  S.endAt = Date.now() + m.ms; S.screen = 'test'; render();
+  S.tmr = setInterval(tick, 250);
+}
+function tick(){
+  if(S.screen !== 'test') return;
+  const left = S.endAt - Date.now();
+  if(left <= 300000 && !S.warned){ S.warned = true; S.hide = false; const hb = $('#hideb'); if(hb) hb.remove(); }
+  const el = $('#clk');
+  if(el){ if(!S.hide) el.textContent = fmtT(left); el.classList.toggle('warn', left <= 300000); }
+  if(left <= 0) endModule();
+}
+function endModule(){
+  stopT(); const nx = S.mi + 1;
+  Object.assign(S, { pop:null, modal:null, calc:false, lr:false });
+  if(nx >= S.mods.length){ loading('', finishTest); return; }
+  if(S.mods[nx].type === 'break'){ S.mi = nx; startBreak(); return; }
+  loading('', () => beginModule(nx));
+}
+function loading(msg, cb){ S.screen = 'loading'; S.ldMsg = msg; render(); S.lt = setTimeout(cb, 2600); }
+function startBreak(){
+  S.breakEnd = Date.now() + S.mods[S.mi].ms; S.breakDone = false; S.screen = 'brk'; render();
+  S.tmr = setInterval(() => {
+    const l = S.breakEnd - Date.now(); const e = $('#bclk'); if(e) e.textContent = fmtT(l);
+    if(l <= 0 && !S.breakDone){ S.breakDone = true; clearInterval(S.tmr); const r = $('#resume'); if(r) r.style.visibility = 'visible'; }
+  }, 250);
+}
+function resumeFromBreak(){ stopT(); loading('', () => beginModule(S.mi + 1)); }
+function triple(){ const now = Date.now(); if(now - S.tri.t > 2500) S.tri.n = 0; S.tri.n++; S.tri.t = now; if(S.tri.n >= 3){ S.tri.n = 0; return true; } return false; }
+
+const answered = (m, i) => { const a = m.ans[i]; return a !== undefined && a !== null && a !== ''; };
+function numVal(s){ s = String(s).trim(); if(!s) return NaN; let neg = false; if(s[0] === '-'){ neg = true; s = s.slice(1); } let v; const parts = s.split('/'); if(parts.length === 2){ if(!parts[0] || !parts[1]) return NaN; v = Number(parts[0]) / Number(parts[1]); } else if(parts.length === 1) v = Number(s); else return NaN; return neg ? -v : v; }
+function sprCorrect(inp, acc){
+  const s = String(inp||'').trim(); if(!s || !Array.isArray(acc) || !acc.length) return false;
+  const norm = x => String(x).trim().replace(/^(-?)0\./, '$1.');
+  if(acc.some(a => norm(a) === norm(s))) return true;
+  const exact = acc.find(a => String(a).includes('/')) || acc[0];
+  const v = numVal(s), t = numVal(exact);
+  return isFinite(v) && isFinite(t) && Math.abs(v - t) < 1e-9;
+}
+const isCorrect = (q, a) => q.type === 'spr' ? sprCorrect(a, q.answer) : a === q.answer;
+function fracPreview(v){
+  v = String(v||''); if(!v) return '';
+  let neg = ''; if(v[0] === '-'){ neg = '&minus;'; v = v.slice(1); }
+  if(v.includes('/')){ const [a,b] = v.split('/'); return `${neg}<span class="frac"><span>${esc(a)}</span><span>${esc(b)}</span></span>`; }
+  return neg + esc(v);
+}
+
+const DIR_RW = `<p>The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s).</p><p>All questions in this section are multiple-choice with four answer choices. Each question has a single best answer.</p>`;
+const SPR_DIR = `<div class="sprd"><h3>Student-produced response directions</h3><ul>
+  <li>If you find <b>more than one correct answer</b>, enter only one answer.</li>
+  <li>You can enter up to 5 characters for a <b>positive</b> answer and up to 6 characters (including the negative sign) for a <b>negative</b> answer.</li>
+  <li>If your answer is a <b>fraction</b> that doesn't fit in the provided space, enter the decimal equivalent.</li>
+  <li>If your answer is a <b>decimal</b> that doesn't fit in the provided space, enter it by truncating or rounding at the fourth digit.</li>
+  <li>If your answer is a <b>mixed number</b> (such as 3<span class="frac"><span>1</span><span>2</span></span>), enter it as an improper fraction (7/2) or its decimal equivalent (3.5).</li>
+  <li>Don't enter <b>symbols</b> such as a percent sign, comma, or dollar sign.</li></ul>
+  <p style="text-align:center;font-weight:700;margin:14px 0 0">Examples</p>
+  <table><tr><th>Answer</th><th>Acceptable ways to enter answer</th><th>Unacceptable: will NOT receive credit</th></tr>
+  <tr><td>3.5</td><td>3.5<br>3.50<br>7/2</td><td>31/2<br>3 1/2</td></tr>
+  <tr><td><span class="frac"><span>2</span><span>3</span></span></td><td>2/3<br>.6666<br>.6667<br>0.666<br>0.667</td><td>0.66<br>.66<br>0.67<br>.67</td></tr>
+  <tr><td>&minus;<span class="frac"><span>1</span><span>3</span></span></td><td>-1/3<br>-.3333<br>-0.333</td><td>-.33<br>-0.33</td></tr></table></div>`;
+const DIR_MATH = `<p>The questions in this section address a number of important math skills.</p><p>Use of a calculator is permitted for all questions. A reference sheet, calculator, and these directions can be accessed throughout the test.</p>
+  <p>Unless otherwise indicated:</p><ul><li>All variables and expressions represent real numbers.</li><li>Figures provided are drawn to scale.</li><li>All figures lie in a plane.</li><li>The domain of a given function <i>f</i> is the set of all real numbers <i>x</i> for which <i>f</i>(<i>x</i>) is a real number.</li></ul>
+  <p>For <b>multiple-choice questions</b>, solve each problem and choose the correct answer from the choices provided. Each multiple-choice question has a single correct answer.</p>
+  <p>For <b>student-produced response questions</b>, solve each problem and enter your answer as described below.</p>${SPR_DIR}`;
+
+function qhead(m, q){
+  const mk = m.marks[S.qi];
+  return `<div class="qh"><div class="n">${S.qi+1}</div><button class="mk ${mk?'on':''}" data-a="mark">${mk?I.bmOn:I.bm} Mark for Review</button><div class="sp"></div>${q.type!=='spr'?`<button class="abc ${S.elim?'on':''}" data-a="elimmode" title="Cross Out">ABC</button>`:''}</div>`;
+}
+function choicesHTML(m, q){
+  const sel = m.ans[S.qi], el = m.elim[S.qi] || [];
+  return q.choices.map((c, i) => { const isEl = el.includes(i);
+    return `<div class="ch ${sel===i?'sel':''} ${isEl?'el':''}"><button class="box" data-a="pick" data-i="${i}"><span class="lt">${LET[i]}</span><span class="txt">${c}</span></button>${S.elim ? (isEl ? `<button class="undo" data-a="elim" data-i="${i}">Undo</button>` : `<button class="xb" data-a="elim" data-i="${i}" aria-label="Cross out ${LET[i]}">${LET[i]}</button>`) : ''}</div>`; }).join('');
+}
+function gridHTML(m){
+  return `<div class="grid">${m.qs.map((q,i)=>`<button data-a="goq" data-i="${i}" class="${answered(m,i)?'an':''}">${S.view==='q'&&i===S.qi?`<span class="pn">${I.pin}</span>`:''}${i+1}${m.marks[i]?`<span class="fl">${I.bmOn}</span>`:''}</button>`).join('')}</div>`;
+}
+const legend = (cur) => `<div class="lgd">${cur?`<span>${I.pin} Current</span>`:''}<span><i class="dsq"></i> Unanswered</span><span>${I.bmOn} For Review</span></div>`;
+
+function test(){
+  const m = S.mods[S.mi], n = m.qs.length, math = m.name === 'Math', q = m.qs[S.qi];
+  const title = `Section ${m.sec}, Module ${m.mod}: ${m.name}`;
+  const left = S.endAt - Date.now(), warn = left <= 300000;
+  const header = `<div class="th"><div><div class="tt">${title}</div><button class="dir" data-a="pop" data-v="dir">Directions ${S.pop==='dir'?I.chevU:I.chevD}</button></div>
+    <div class="clock"><div class="t ${warn?'warn':''}" id="clk">${S.hide ? sv(20,'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>') : fmtT(left)}</div>${warn ? '' : `<button id="hideb" data-a="hide">${S.hide?'Show':'Hide'}</button>`}</div>
+    <div class="tools">${math ? `<button class="${S.calc?'on':''}" data-a="calc">${I.calc}Calculator</button><button data-a="modal" data-v="ref">${I.ref}Reference</button>` : `<button data-a="hl"><span style="display:flex">${I.pencil}${I.note}</span>Highlights &amp; Notes</button>`}<button data-a="pop" data-v="menu">${I.dots}More</button></div></div><div class="dash"></div>`;
+  let body;
+  if(S.view === 'review'){
+    body = `<div class="rv"><h1>Check Your Work</h1><p>You won't be able to move on to the next module until time expires.</p>
+      <div class="rvc"><div class="hd"><span>${title} Questions</span>${legend(false)}</div>${gridHTML(m)}</div></div>`;
+  } else if(!math){
+    body = `<div class="split"><div class="pl psg" id="pl">${m.hl[S.qi] || q.passage}</div><div class="vdiv"><div class="hd">${I.handle}</div></div>
+      <div class="pr">${qhead(m,q)}<div class="stem">${q.stem}</div>${choicesHTML(m,q)}</div></div>`;
+  } else if(q.type === 'spr'){
+    const v = m.ans[S.qi] || '';
+    body = `<div class="split"><div class="pl">${SPR_DIR}</div><div class="vdiv"><div class="hd">${I.handle}</div></div>
+      <div class="pr">${qhead(m,q)}<div class="stem">${q.stem}</div><div class="spr"><input id="spr" autocomplete="off" spellcheck="false" value="${esc(v)}" maxlength="${String(v).startsWith('-')?6:5}"><div class="pv">Answer Preview: <b id="sprpv">${fracPreview(v)}</b></div></div></div></div>`;
+  } else {
+    body = `<div class="single"><div class="col">${qhead(m,q)}<div class="stem">${q.stem}</div>${choicesHTML(m,q)}</div></div>`;
+  }
+  const footer = `<div class="dash"></div><div class="tf"><div class="nm">${esc(nm())}</div>
+    <div>${S.view==='review' ? '' : `<button class="qbtn" data-a="pop" data-v="nav">Question ${S.qi+1} of ${n} ${S.pop==='nav'?I.chevD:I.chevU}</button>`}</div>
+    <div class="navs">${(S.view==='q' && S.qi>0) || S.view==='review' ? '<button class="bb" data-a="back">Back</button>' : ''}<button class="bb" data-a="next">Next</button></div>
+    ${S.pop==='nav' ? `<div class="qpop"><button class="x" data-a="pop" data-v="nav" aria-label="Close">${I.x}</button><h4>${title} Questions</h4>${legend(true)}${gridHTML(m)}<button class="obtn" data-a="gorev" style="color:#324dc7;border-color:#324dc7">Go to Review Page</button></div>` : ''}</div>`;
+  const dir = S.pop === 'dir' ? `<div class="dimmer" data-a="pop" data-v="dir"></div><div class="dirp">${math ? DIR_MATH : DIR_RW}<div class="cl"><button class="ybtn" data-a="pop" data-v="dir">Close</button></div></div>` : '';
+  const menu = S.pop === 'menu' ? `<div class="menu"><button data-a="modal" data-v="help">${I.help} Help</button><button data-a="modal" data-v="keys">${I.kb} Shortcuts</button><button data-a="lr">${I.ruler} ${S.lr?'Turn Off Line Reader':'Line Reader'}</button><button data-a="modal" data-v="unsched">${I.coffee} Unscheduled Break</button><button data-a="modal" data-v="exit">${I.exit} Exit the App</button></div>` : '';
+  const calc = S.calc ? `<div class="calc" id="calc" style="${S.calcPos?`left:${S.calcPos[0]}px;top:${S.calcPos[1]}px`:''}"><div class="chd" id="calchd"><span>Calculator</span><button data-a="calc" aria-label="Close">${I.x}</button></div><input id="cd" placeholder="0" autocomplete="off"><div class="keys">${
+    ['π','√','^','(',')','7','8','9','÷','C','4','5','6','×','⌫','1','2','3','−','ans','0','.','±','+','='].map(k=>`<button data-a="ck" data-k="${k}" class="${k==='='?'eq':''}">${k==='⌫'?'Del':k}</button>`).join('')}</div></div>` : '';
+  const lr = S.lr ? `<div class="lr" id="lrt" style="top:0;height:${Math.max(0,S.lrY-34)}px"></div><div class="lr" id="lrb" style="top:${S.lrY+34}px;bottom:0"></div>` : '';
+  return `<div class="tst">${header}<div class="tb">${body}</div>${footer}${dir}${menu}${calc}${lr}</div>`;
+}
+
+/* ---------- break / loading / done / results ---------- */
+function brk(){
+  return `<div class="brk"><div class="in"><div class="lft"><div class="lbl">Remaining Break Time:</div><div class="tbox" id="bclk" data-a="skipbreak">${fmtT(S.breakEnd - Date.now())}</div>
+    <button class="ybtn" id="resume" data-a="resume" style="margin-top:26px;visibility:${S.breakDone?'visible':'hidden'}">Resume Testing</button></div>
+    <div class="rgt"><h2>Take a Break: Do Not Close Your Device</h2><p>After the break, a <b>Resume Testing Now</b> button will appear and you'll start the next section.</p>
+    <p><b>Follow these rules during the break:</b></p><ol><li>Do not disturb students who are still testing.</li><li>Do not exit the app or close your laptop.</li><li>Do not access phones, smartwatches, textbooks, notes, or the internet.</li><li>Do not eat or drink near any testing device.</li><li>Do not speak in the test room; outside the test room, do not discuss the exam with anyone.</li></ol></div></div>
+    <div class="nm">${esc(nm())}</div></div>`;
+}
+const loadingScr = () => `<div class="ld"><div class="spin"></div>${S.ldMsg ? `<div>${S.ldMsg}</div>` : ''}</div>`;
+function finishTest(){
+  stopT();
+  const mods = S.mods.filter(x => x.type === 'mod');
+  let rw = 0, rwn = 0, mm = 0, mn = 0;
+  mods.forEach(m => m.qs.forEach((q, i) => { const ok = isCorrect(q, m.ans[i]); if(m.name === 'Math'){ mn++; if(ok) mm++; } else { rwn++; if(ok) rw++; } }));
+  const hist = store.get('tdp_hist', []);
+  hist.push({ date: new Date().toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}), rw, rwn, m:mm, mn, ans: mods.map(m => m.ans.map(a => a===undefined ? null : a)) });
+  store.set('tdp_hist', hist.slice(-15));
+  go('done');
+}
+function done(){
+  return `<div class="dn"><div class="topnav"><button data-a="modal" data-v="help">${I.help} Help</button><button data-a="home">Return to Home ${I.home}</button></div>
+  <div class="bd"><canvas id="cf"></canvas><h1>Congratulations!</h1><div class="sub">Your test is complete, and your answers have been submitted.</div>
+  <div class="crd">${LAPTOP_SMILE}<div><b>Raise your hand,</b> and your proctor will dismiss you.<br><br><b>Please be quiet;</b> other students may still be testing.<br><br>Go to <b>My SAT</b> to see when your scores will be available.</div></div>
+  <button class="ybtn" data-a="home">Return to Homepage</button></div></div>`;
+}
+function confetti(){
+  const c = $('#cf'); if(!c) return; const box = c.parentElement.getBoundingClientRect(); c.width = box.width; c.height = box.height; const g = c.getContext('2d');
+  const cols = ['#f4cf3c','#e56bb0','#86d3ea','#ffffff','#e48b58','#9b8cf0'];
+  const ps = Array.from({length:110}, () => ({ x:Math.random()*c.width, y:Math.random()*c.height - c.height, w:4+Math.random()*4, h:8+Math.random()*7, v:.8+Math.random()*1.8, dx:(Math.random()-.5)*.6, c:cols[Math.floor(Math.random()*cols.length)], a:Math.random()*6, va:(Math.random()-.5)*.08 }));
+  (function loop(){ if(S.screen !== 'done' || !document.body.contains(c)) return; g.clearRect(0,0,c.width,c.height);
+    ps.forEach(p => { p.y += p.v; p.x += p.dx; p.a += p.va; if(p.y > c.height + 10){ p.y = -12; p.x = Math.random()*c.width; } g.save(); g.translate(p.x,p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.w/2,-p.h/2,p.w,p.h); g.restore(); });
+    requestAnimationFrame(loop); })();
+}
+function results(){
+  const hist = store.get('tdp_hist', []); const h = hist[S.resIdx]; if(!h) return home();
+  const banks = [['Section 1, Module 1: Reading and Writing',RW1],['Section 1, Module 2: Reading and Writing',RW2],['Section 2, Module 1: Math',M1],['Section 2, Module 2: Math',M2]];
+  const show = (q, a) => a === null || a === undefined || a === '' ? '<span class="muted">Omitted</span>' : (q.type === 'spr' ? esc(a) : LET[a]);
+  const key = q => q.type === 'spr' ? esc(q.answer[0]) : LET[q.answer];
+  return `<div><div class="topnav"><span></span><button data-a="home">Return to Home ${I.home}</button></div><div class="res"><h1>SAT &mdash; ${esc(h.date)}</h1>
+    <p>Reading and Writing: <b>${h.rw}/${h.rwn}</b> correct &nbsp;&middot;&nbsp; Math: <b>${h.m}/${h.mn}</b> correct</p>
+    ${banks.map((b, k) => `<h3>${b[0]}</h3><table><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th><th>Explanation</th></tr>${b[1].map((q, i) => { const a = (h.ans[k]||[])[i]; const ok = isCorrect(q, a);
+      return `<tr><td>${i+1}</td><td>${show(q,a)}</td><td>${key(q)}</td><td class="${ok?'ok':'no'}">${ok?'Correct':'Incorrect'}</td><td class="why">${q.why||''}</td></tr>`; }).join('')}</table>`).join('')}</div></div>`;
+}
+
+/* ---------- modals ---------- */
+const ad = (t, b, extra) => `<div class="mbg" data-a="closemodal"><div class="mdl ${extra||''}" data-stop="1"><h3>${t}</h3>${b}</div></div>`;
+const closeRow = `<div class="act"><button class="ybtn" data-a="closemodal">Close</button></div>`;
+function modalHTML(){
+  switch(S.modal){
+    case 'profile': return ad('Edit Profile', `<div class="pf">
+      <div class="full"><label>Full Name</label><input id="p_name" value="${esc(P.name)}"></div>
+      <div class="full"><label>Contact Email</label><input id="p_email" value="${esc(P.email)}"></div>
+      <div class="full"><label>Test Center (School Name)</label><input id="p_center" value="${esc(P.center)}" placeholder="e.g. Lincoln High School"></div>
+      <div class="full"><label>Test Center Address</label><textarea id="p_address" placeholder="Street, City, State">${esc(P.address)}</textarea></div>
+      <div><label>Test Date</label><input type="date" id="p_date" value="${esc(P.date)}"></div><div><label>Arrival Time</label><input type="time" id="p_arrival" value="${esc(P.arrival)}"></div>
+      <div><label>Doors Close</label><input type="time" id="p_doors" value="${esc(P.doors)}"></div><div><label>Date of Birth</label><input type="date" id="p_dob" value="${esc(P.dob)}"></div>
+      <div><label>Registration Number</label><input id="p_reg" value="${esc(P.reg)}"></div><div><label>School You Attend</label><input id="p_school" value="${esc(P.school)}"></div>
+      <div class="full"><label>Testing Accommodations</label><textarea id="p_acc" placeholder="You have no approved accommodations for this test.">${esc(P.acc)}</textarea></div></div>
+      <div class="act"><button class="obtn" data-a="closemodal">Cancel</button><button class="ybtn" data-a="saveprofile" style="min-width:200px">Save</button></div>`, 'wide');
+    case 'ticket': return ad('Admission Ticket', `<p><b>Name:</b> ${esc(nm())}<br><b>Date of Birth:</b> ${P.dob?fmtDate(P.dob):'&ndash;'}<br><b>Registration Number:</b> ${esc(P.reg)||'&ndash;'}<br><b>School:</b> ${esc(P.school)||'&ndash;'}</p>
+      <p><b>Test:</b> SAT<br><b>Date:</b> ${fmtDate(P.date)}<br><b>Arrival Time:</b> ${fmtClock(P.arrival)}<br><b>Doors Close:</b> ${fmtClock(P.doors)}</p><p><b>Test Center:</b><br>${esc(P.center)||'&ndash;'}<br>${esc(P.address).replace(/\n/g,'<br>')}</p>
+      <p class="muted" style="font-size:13px">Bring a printed or digital copy of your admission ticket and an acceptable photo ID.</p>${closeRow}`);
+    case 'overview': return ad('Exam Overview', OVERVIEW + closeRow, 'wide');
+    case 'checklist': return ad('Test Day Checklist', `<ul><li>Your fully charged testing device with the app installed</li><li>Your power cord or a portable charger</li><li>Your admission ticket</li><li>An acceptable photo ID</li><li>Pencils or pens for scratch work</li><li>An acceptable calculator (optional; one is built into the app)</li><li>A watch without an alarm (optional)</li><li>Drinks and snacks for the break</li></ul>${closeRow}`);
+    case 'notlisted': return ad("Don't See Your Test Here?", `<p>If your test details are missing or incorrect, update them in your profile. You can change your name, test center, address, date, and times.</p><div class="act"><button class="obtn" data-a="closemodal">Close</button><button class="ybtn" data-a="modal" data-v="profile">Edit Profile</button></div>`);
+    case 'device': return ad('Test Your Device', `<div style="display:flex;gap:16px;align-items:center">${I.okBig}<div><b>Your device is ready for testing.</b><br>Your device meets the requirements to run the exam.</div></div>${closeRow}`);
+    case 'help': return ad('Help', `<p>If you have a problem with your device or the app, raise your hand and your proctor will help you.</p><p>To move between questions, use <b>Back</b> and <b>Next</b>, or click the question number at the bottom of the screen to open the question menu.</p>${closeRow}`);
+    case 'keys': return ad('Keyboard Shortcuts', `<p><b>Arrow Right</b> &mdash; Next question<br><b>Arrow Left</b> &mdash; Previous question<br><b>A, B, C, D</b> &mdash; Select an answer choice (when not typing)</p>${closeRow}`);
+    case 'unsched': return ad('Unscheduled Break', `<p>If you need to take an unscheduled break, raise your hand and your proctor will help you. <b>The timer will keep running</b> during an unscheduled break.</p>${closeRow}`);
+    case 'exit': return ad('Exit the App?', `<p>If you exit now, you won't be able to continue this test.</p><div class="act"><button class="obtn" data-a="closemodal">Cancel</button><button class="ybtn" data-a="exitapp">Exit</button></div>`);
+    case 'instr': return ad('Instructions', `<p>Today you are taking the SAT. Make sure you are signed in and that the app shows your name. Put your phone and any other electronic devices away; they must stay off and out of reach for the entire test, including the break.</p><p>When the test begins, the timer will start counting down. You'll have a 10-minute break between the Reading and Writing section and the Math section.</p><p>When I write the start code on the board, enter it on your screen and select <b>Start Test</b>. Good luck.</p>${closeRow}`);
+    case 'ref': return ad('Reference Sheet', `<div class="refg">
+      <div>${refSvg('circle')}A = &pi;<i>r</i><sup>2</sup><br>C = 2&pi;<i>r</i></div><div>${refSvg('rect')}A = &#8467;<i>w</i></div><div>${refSvg('tri')}A = <span class="frac"><span>1</span><span>2</span></span><i>bh</i></div>
+      <div>${refSvg('right')}<i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></div><div>${refSvg('30')}Special Right Triangles<br>30&deg;&ndash;60&deg;&ndash;90&deg;: <i>x</i>, <i>x</i>&radic;3, 2<i>x</i></div><div>${refSvg('45')}45&deg;&ndash;45&deg;&ndash;90&deg;:<br><i>s</i>, <i>s</i>, <i>s</i>&radic;2</div>
+      <div>V = &#8467;<i>wh</i><br><span class="muted" style="font-size:12px">rectangular prism</span></div><div>V = &pi;<i>r</i><sup>2</sup><i>h</i><br><span class="muted" style="font-size:12px">cylinder</span></div><div>V = <span class="frac"><span>4</span><span>3</span></span>&pi;<i>r</i><sup>3</sup><br><span class="muted" style="font-size:12px">sphere</span></div>
+      <div>V = <span class="frac"><span>1</span><span>3</span></span>&pi;<i>r</i><sup>2</sup><i>h</i><br><span class="muted" style="font-size:12px">cone</span></div><div>V = <span class="frac"><span>1</span><span>3</span></span>&#8467;<i>wh</i><br><span class="muted" style="font-size:12px">pyramid</span></div><div></div></div>
+      <p style="font-size:14px">The number of degrees of arc in a circle is 360.<br>The number of radians of arc in a circle is 2&pi;.<br>The sum of the measures in degrees of the angles of a triangle is 180.</p>${closeRow}`, 'wide');
+    default: return '';
+  }
+}
+function refSvg(k){
+  const w = (b) => `<svg viewBox="0 0 120 70" width="110" height="64" fill="none" stroke="#1e1e1e" stroke-width="1.5" font-family="serif" font-size="13" font-style="italic">${b}</svg>`;
+  switch(k){
+    case 'circle': return w('<circle cx="60" cy="35" r="28"/><path d="M60 35h28"/><circle cx="60" cy="35" r="1.5" fill="#1e1e1e"/><text x="70" y="31" fill="#1e1e1e" stroke="none">r</text>');
+    case 'rect': return w('<rect x="25" y="14" width="70" height="40"/><text x="56" y="67" fill="#1e1e1e" stroke="none">&#8467;</text><text x="99" y="38" fill="#1e1e1e" stroke="none">w</text>');
+    case 'tri': return w('<path d="M20 58h80L48 12z"/><path d="M48 12v46" stroke-dasharray="3 3"/><text x="56" y="69" fill="#1e1e1e" stroke="none">b</text><text x="38" y="40" fill="#1e1e1e" stroke="none">h</text>');
+    case 'right': return w('<path d="M30 58h60V14z"/><path d="M82 58v-8h8"/><text x="56" y="69" fill="#1e1e1e" stroke="none">b</text><text x="94" y="40" fill="#1e1e1e" stroke="none">a</text><text x="50" y="32" fill="#1e1e1e" stroke="none">c</text>');
+    case '30': return w('<path d="M28 58h64V12z"/><path d="M84 58v-8h8"/><text x="52" y="69" fill="#1e1e1e" stroke="none">x&#8730;3</text><text x="96" y="40" fill="#1e1e1e" stroke="none">x</text><text x="46" y="30" fill="#1e1e1e" stroke="none">2x</text>');
+    default: return w('<path d="M36 58h48V10z"/><path d="M76 58v-8h8"/><text x="56" y="69" fill="#1e1e1e" stroke="none">s</text><text x="88" y="38" fill="#1e1e1e" stroke="none">s</text><text x="34" y="32" fill="#1e1e1e" stroke="none">s&#8730;2</text>');
+  }
+}
+
+const SCREENS = { signin, home, ci, startcode, test, loading:loadingScr, brk, done, results };
+
+/* ---------- calculator ---------- */
+function calcEval(){
+  const d = $('#cd'); if(!d) return;
+  let s = d.value.trim(); if(!s) return;
+  if(!/^[0-9+\-*/().\s^π√×÷−a-z]*$/.test(s)){ d.value = 'Error'; return; }
+  s = s.replace(/ans/g, '(' + (S.calcAns || 0) + ')').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'(Math.PI)').replace(/√/g,'Math.sqrt').replace(/\^/g,'**');
+  if(/[a-z]/i.test(s.replace(/Math\.(PI|sqrt)/g,''))){ d.value = 'Error'; return; }
+  try{ const v = Function('"use strict";return (' + s + ');')(); if(typeof v !== 'number' || !isFinite(v)) throw 0; const r = Number(v.toPrecision(12)); S.calcAns = r; d.value = String(r); }catch(e){ d.value = 'Error'; }
+}
+
+/* ---------- events ---------- */
+const nav = {
+  next(){ const m = S.mods[S.mi]; if(S.view === 'review'){ if(triple()) endModule(); return; } if(S.qi === m.qs.length - 1){ S.view = 'review'; S.pop = null; } else { S.qi++; } S.elim = false; S.tri.n = 0; render(); },
+  back(){ const m = S.mods[S.mi]; if(S.view === 'review'){ S.view = 'q'; S.qi = m.qs.length - 1; } else if(S.qi > 0) S.qi--; S.elim = false; S.pop = null; render(); }
+};
+const H = {
+  signmode(t){ S.signMode = t.dataset.v; S.showPw = false; render(); },
+  clearem(){ const e = $('#em'); e.value = ''; e.focus(); updSub(); },
+  showpw(){ const pw = $('#pw'); S.showPw = !S.showPw; pw.type = S.showPw ? 'text' : 'password'; },
+  login(){ const em = $('#em').value.trim(); if(!P.email) P.email = em; if(!P.name){ const base = em.split('@')[0].replace(/[._-]+/g,' ').trim(); P.name = base.replace(/\b\w/g, c => c.toUpperCase()); S.firstLogin = true; } saveP(); S.homeTab = 'active'; S.modal = S.firstLogin ? 'profile' : null; S.firstLogin = false; go('home'); },
+  tab(t){ S.homeTab = t.dataset.v; render(); },
+  modal(t){ S.modal = t.dataset.v; if(S.pop === 'menu') S.pop = null; render(); },
+  closemodal(){ S.modal = null; render(); },
+  saveprofile(){ ['name','email','center','address','date','arrival','doors','dob','reg','school','acc'].forEach(k => { const e = $('#p_'+k); if(e) P[k] = e.value; }); saveP(); S.modal = null; render(); },
+  checkin(){ S.infoOk = true; S.pledge = ''; setStep(1); },
+  home(){ stopT(); S.modal = null; S.pop = null; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} if(S.screen === 'test' || S.screen === 'brk'){ S.modal = 'exit'; render(); return; } go('home'); },
+  exitapp(){ stopT(); S.modal = null; S.mods = null; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} go('home'); },
+  'ci-next'(){ if(S.step === 8){ setStep(9); return; } setStep(S.step + 1); },
+  'ci-back'(){ setStep(S.step - 1); },
+  yn(t){ S.infoOk = t.value === '1'; render(); },
+  dev(t){ S.device = +t.value; },
+  vid(){ if(S.vidOn) return; S.vidOn = true; S.vidI = 0; render(); S.vt = setInterval(() => { if(S.screen !== 'ci' || S.step !== 4){ clearInterval(S.vt); return; } S.vidI++; const v = document.querySelector('.vid'); if(v) v.innerHTML = vidSlide(); }, 4000); },
+  starttest(){ startTest(); },
+  pop(t){ const v = t.dataset.v; S.pop = S.pop === v ? null : v; render(); },
+  hide(){ S.hide = !S.hide; render(); },
+  calc(){ S.calc = !S.calc; render(); },
+  ck(t){ const d = $('#cd'); const k = t.dataset.k; if(!d) return;
+    if(k === 'C') d.value = ''; else if(k === '⌫') d.value = d.value.slice(0,-1); else if(k === '=') calcEval();
+    else if(k === '±'){ d.value = d.value.startsWith('−') ? d.value.slice(1) : '−' + d.value; }
+    else if(k === '√') d.value += '√('; else { if(d.value === 'Error') d.value = ''; d.value += k; } },
+  lr(){ S.lr = !S.lr; S.pop = null; render(); },
+  hl(){ const sel = getSelection(), pl = $('#pl'); const m = S.mods[S.mi];
+    if(sel && !sel.isCollapsed && pl && pl.contains(sel.anchorNode) && pl.contains(sel.focusNode)){
+      try{ const mk = document.createElement('mark'); sel.getRangeAt(0).surroundContents(mk); m.hl[S.qi] = pl.innerHTML; sel.removeAllRanges(); }catch(e){ flash('Select text within a single paragraph to highlight it.'); }
+    } else flash('Select text in the passage, then click Highlights & Notes.'); },
+  pick(t){ const m = S.mods[S.mi], i = +t.dataset.i; m.ans[S.qi] = i; const el = m.elim[S.qi]; if(el){ const k = el.indexOf(i); if(k >= 0) el.splice(k,1); } render(); },
+  elimmode(){ S.elim = !S.elim; render(); },
+  elim(t){ const m = S.mods[S.mi], i = +t.dataset.i; const el = m.elim[S.qi] = m.elim[S.qi] || []; const k = el.indexOf(i); if(k >= 0) el.splice(k,1); else { el.push(i); if(m.ans[S.qi] === i) m.ans[S.qi] = undefined; } render(); },
+  mark(){ const m = S.mods[S.mi]; m.marks[S.qi] = !m.marks[S.qi]; render(); },
+  goq(t){ S.qi = +t.dataset.i; S.view = 'q'; S.pop = null; S.elim = false; S.tri.n = 0; render(); },
+  gorev(){ S.view = 'review'; S.pop = null; S.tri.n = 0; render(); },
+  next(){ nav.next(); }, back(){ nav.back(); },
+  skipbreak(){ if(triple()) resumeFromBreak(); },
+  resume(){ resumeFromBreak(); },
+  results(t){ S.resIdx = +t.dataset.i; go('results'); }
+};
+function flash(msg){ const d = document.createElement('div'); d.textContent = msg; d.style.cssText = 'position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#1e1e1e;color:#fff;padding:10px 18px;border-radius:6px;font-size:13px;z-index:90'; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function updSub(){ const b = $('#sub'); if(b) b.disabled = !($('#em').value.trim() && $('#pw').value); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]');
+  if(t && t.dataset.a === 'closemodal' && e.target.closest('[data-stop]') && !e.target.closest('button')) return;
+  if(!t){
+    if(e.target.closest('[data-stop]')) return;
+    if(S.screen === 'test' && (S.pop === 'menu' || S.pop === 'nav') && !e.target.closest('.menu,.qpop')){ S.pop = null; render(); }
+    if(S.screen === 'test' && !S.hide && e.target.closest('#pl mark')){ const mk = e.target.closest('#pl mark'); mk.replaceWith(...mk.childNodes); S.mods[S.mi].hl[S.qi] = $('#pl').innerHTML; }
+    return;
+  }
+  const a = t.dataset.a;
+  if(t.tagName === 'INPUT' && t.type === 'radio'){ if(H[a]) H[a](t); return; }
+  if(H[a]){ e.preventDefault(); H[a](t); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if(t.id === 'em' || t.id === 'pw') updSub();
+  if(t.id === 'pledge'){ S.pledge = t.value; const b = $('#cinext'); if(b) b.disabled = !pledgeOk(); }
+  if(t.id === 'spr'){
+    let v = t.value.replace(/[^0-9./-]/g, '');
+    v = v[0] === '-' ? '-' + v.slice(1).replace(/-/g,'') : v.replace(/-/g,'');
+    const max = v.startsWith('-') ? 6 : 5; v = v.slice(0, max);
+    t.value = v; t.maxLength = max;
+    S.mods[S.mi].ans[S.qi] = v; const p = $('#sprpv'); if(p) p.innerHTML = fracPreview(v);
+  }
+});
+document.addEventListener('keydown', e => {
+  if(S.screen === 'test' && !S.modal){
+    const typing = /INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'');
+    if(e.target && e.target.id === 'cd' && e.key === 'Enter'){ calcEval(); return; }
+    if(typing) return;
+    const m = S.mods[S.mi], q = m.qs[S.qi];
+    if(e.key === 'ArrowRight' && S.view === 'q') nav.next();
+    else if(e.key === 'ArrowLeft') nav.back();
+    else if(S.view === 'q' && q.type !== 'spr' && /^[abcd]$/i.test(e.key) && !e.ctrlKey && !e.metaKey){ m.ans[S.qi] = 'abcd'.indexOf(e.key.toLowerCase()); render(); }
+  } else if(S.screen === 'signin' && e.key === 'Enter'){ const b = $('#sub'); if(b && !b.disabled) H.login(); }
+  if(e.key === 'Escape' && S.modal){ S.modal = null; render(); }
+});
+document.addEventListener('mousemove', e => {
+  if(S.lr){ S.lrY = e.clientY; const a = $('#lrt'), b = $('#lrb'); if(a){ a.style.height = Math.max(0, S.lrY - 34) + 'px'; b.style.top = (S.lrY + 34) + 'px'; } }
+  if(S.drag){ const c = $('#calc'); if(c){ const x = e.clientX - S.drag[0], y = e.clientY - S.drag[1]; c.style.left = x + 'px'; c.style.top = y + 'px'; S.calcPos = [x, y]; } }
+});
+document.addEventListener('mousedown', e => { const h = e.target.closest('#calchd'); if(h && !e.target.closest('button')){ const c = $('#calc').getBoundingClientRect(); const p = $('#calc').offsetParent.getBoundingClientRect(); S.drag = [e.clientX - (c.left - p.left), e.clientY - (c.top - p.top)]; e.preventDefault(); } });
+document.addEventListener('mouseup', () => { S.drag = null; });
+window.addEventListener('beforeunload', e => { if(S.screen === 'test' || S.screen === 'brk'){ e.preventDefault(); e.returnValue = ''; } });
+
+render();
+})();
+</script>
+</body>
+</html>
