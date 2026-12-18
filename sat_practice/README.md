@@ -1,6 +1,9 @@
 # Test Day
 
-Offline test-day simulator. Open `index.html` in any browser (press F11 for full screen). It makes no network requests.
+Test-day simulator. Open `index.html` in any browser (press F11 for full screen). Everything works offline except the
+graphing calculator: opening **Calculator** in the Math section loads the Desmos graphing calculator from desmos.com
+(docked on the left, with Expand and a drag handle to resize). Offline, a basic calculator is shown instead.
+**Reference** opens the reference sheet in a movable window you can keep open while you work.
 
 Flow: sign in → home (click your name to edit your test center, address, date and times) → Check In Now →
 9 check-in steps (personal info, device, test overview, testing tools, desk, security pledge, exam download,
